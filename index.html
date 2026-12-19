@@ -14,7 +14,27 @@
   <meta property="og:url" content="https://luqmanulhakimdev.github.io/portofolio/">
   <meta property="og:image" content="https://luqmanulhakimdev.github.io/portofolio/assets/images/me.jpeg">
   <title>Luqmanul Hakim — Software Engineer</title>
+  <link rel="canonical" href="https://luqmanulhakimdev.github.io/portofolio/">
   <link rel="icon" type="image/png" href="assets/images/ico.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Luqmanul Hakim",
+    "jobTitle": "Software Engineer",
+    "url": "https://luqmanulhakimdev.github.io/portofolio/",
+    "email": "mailto:luqmanulhakim.dev@gmail.com",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Surabaya",
+      "addressCountry": "ID"
+    },
+    "sameAs": [
+      "https://github.com/luqmanulhakimdev",
+      "https://www.linkedin.com/in/luqmanulhakimdev"
+    ]
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -35,13 +55,14 @@
         <a href="#experience">Experience</a>
         <a href="#projects">Projects</a>
         <a href="#ai-labs">AI Labs</a>
+        <a href="#ai-videos">Videos</a>
         <a href="#contact">Contact</a>
+        <a class="nav-humanoid-link" href="humanoid.html" title="Interactive 360° 3D Humanoid Robot Prototype">🤖 Humanoid 3D</a>
         <a class="nav-game-link" href="game.html" title="Play Byte Runner mini-game">🎮 Bored? Try my game</a>
         <a class="nav-intermezzo-link" href="intermezzo.html" title="Intermezzo — Running &amp; Mountain Trails">☕ Intermezzo</a>
-        <a class="button button-small button-outline nav-resume-mobile" href="assets/cv/Resume - Luqmanul Hakim.pdf" download="Resume - Luqmanul Hakim.pdf" target="_blank" rel="noopener noreferrer">Resume <span aria-hidden="true">↓</span></a>
+        <a class="button button-small button-outline nav-resume-mobile" href="assets/cv/Resume - Luqmanul Hakim.pdf" download="Resume - Luqmanul Hakim.pdf">Resume <span aria-hidden="true">↓</span></a>
       </div>
-      <a class="button button-small button-outline resume-link" href="assets/cv/Resume - Luqmanul Hakim.pdf" download="Resume - Luqmanul Hakim.pdf" target="_blank"
-        rel="noopener noreferrer">Resume <span aria-hidden="true">↓</span></a>
+      <a class="button button-small button-outline resume-link" href="assets/cv/Resume - Luqmanul Hakim.pdf" download="Resume - Luqmanul Hakim.pdf">Resume <span aria-hidden="true">↓</span></a>
       <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav">
         <span class="hamburger-line"></span>
         <span class="hamburger-line"></span>
@@ -67,8 +88,7 @@
             rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a><a
             href="https://www.linkedin.com/in/luqmanulhakimdev" target="_blank"
             rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a><a
-            href="assets/cv/Resume - Luqmanul Hakim.pdf" download="Resume - Luqmanul Hakim.pdf" target="_blank"
-            rel="noopener noreferrer">Resume <span aria-hidden="true">↓</span></a></div>
+            href="assets/cv/Resume - Luqmanul Hakim.pdf" download="Resume - Luqmanul Hakim.pdf">Resume <span aria-hidden="true">↓</span></a></div>
       </div>
       <div class="hero-visual">
         <div class="portrait-frame"><img src="assets/images/me.jpeg" alt="Luqmanul Hakim outdoors in the mountains" width="460"
@@ -110,15 +130,15 @@
           <article class="skill-card"><span class="card-index">01</span>
             <h3>Backend development</h3>
             <ul class="tag-list">
-              <li>PHP</li>
               <li>Golang</li>
               <li>Node.js</li>
-              <li>Python(basic)</li>
-              <li>Microservice</li>
-              <li>RESTful API</li>
+              <li>PHP / Laravel</li>
+              <li>Python (basic)</li>
+              <li>Microservices</li>
+              <li>RESTful APIs</li>
               <li>gRPC</li>
-              <li>Messaging Queue</li>
-              <li>Event Driven</li>
+              <li>Retry &amp; DLQ</li>
+              <li>Event-Driven</li>
             </ul>
           </article>
           <article class="skill-card"><span class="card-index">02</span>
@@ -128,7 +148,7 @@
               <li>Vue.js</li>
               <li>Axios</li>
               <li>Figma</li>
-              <li>Npm</li>
+              <li>npm</li>
               <li>Bootstrap</li>
               <li>Tailwind CSS</li>
             </ul>
@@ -164,14 +184,16 @@
             </ul>
           </article>
           <article class="skill-card"><span class="card-index">06</span>
-            <h3>Tools &amp; workflow</h3>
+            <h3>Observability &amp; tools</h3>
             <ul class="tag-list">
+              <li>Grafana</li>
+              <li>Prometheus</li>
+              <li>VictoriaMetrics</li>
+              <li>New Relic</li>
+              <li>SonarQube</li>
+              <li>ArgoCD</li>
               <li>Git</li>
               <li>Postman</li>
-              <li>Grafana</li>
-              <li>Argocd</li>
-              <li>Newrelic</li>
-              <li>Sonarqube</li>
               <li>Jira, Confluence</li>
               <li>Vault, Unleash</li>
             </ul>
@@ -450,7 +472,7 @@
           rel="noopener noreferrer">More on GitHub <span aria-hidden="true">↗</span></a>
       </div>
       <p class="section-intro project-intro">A few repositories from my learning and project work.</p>
-      <div class="projects-grid">
+      <div class="projects-grid" id="projects-grid">
         <article class="project-card">
           <div class="project-top"><span class="project-number">01</span><span class="project-arrow"
               aria-hidden="true">↗</span></div>
@@ -591,6 +613,19 @@
             rel="noopener noreferrer" aria-label="View flutter-mvvm repository on GitHub">View repository <span
               aria-hidden="true">↗</span></a>
         </article>
+        <article class="project-card">
+          <div class="project-top"><span class="project-number">15</span><span class="project-arrow"
+              aria-hidden="true">↗</span></div>
+          <p class="project-kind">PHP · LARAVEL · OPENAPI</p>
+          <h3>laravel-courier-management-api</h3>
+          <p>A Laravel 12 REST API for courier master data management with multi-term search, filtering, pagination, OpenAPI 3.0 Swagger docs, and automated tests.
+          </p><a class="project-link" href="https://github.com/luqmanulhakimdev/laravel-courier-management-api" target="_blank"
+            rel="noopener noreferrer" aria-label="View laravel-courier-management-api repository on GitHub">View repository <span
+              aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+      <div class="projects-actions">
+        <button class="button button-small button-outline" id="projects-toggle" type="button" aria-expanded="false" aria-controls="projects-grid">See all (15) <span aria-hidden="true">↓</span></button>
       </div>
       <p class="project-note">Repository descriptions and technologies are kept intentionally brief; details can be
         expanded as project documentation is reviewed.</p>
@@ -605,8 +640,26 @@
         </div>
         <div class="ailabs-grid">
           <article class="ailab-card">
+            <a class="ailab-preview" href="humanoid.html" aria-label="Open Humanoid Robotics Simulator 3D Prototype">
+              <img src="assets/images/ailabs/humanoid-sim.webp" alt="Preview of 3D Humanoid Robotics Simulator LH-H1" width="800" height="500" loading="lazy">
+            </a>
+            <div class="ailab-body">
+              <div class="ailab-top">
+                <span class="ailab-badge"><span class="ailab-dot" aria-hidden="true"></span> INTERACTIVE 3D</span>
+                <span class="ailab-host">humanoid.html</span>
+              </div>
+              <p class="project-kind">THREE.JS · WEBGL · CAD KINEMATICS</p>
+              <h3>Humanoid Simulator LH-H1</h3>
+              <p>An interactive 360° 3D bipedal humanoid robot prototype with real-time walking gait, X-Ray &amp; exploded CAD views, dimensions, and material specs.</p>
+              <div class="ailab-actions">
+                <a class="project-link" href="humanoid.html" aria-label="Launch Humanoid Robotics Simulator">Launch simulator <span aria-hidden="true">↗</span></a>
+                <a class="ailab-source" href="https://github.com/luqmanulhakimdev/portofolio" target="_blank" rel="noopener noreferrer" aria-label="View Portfolio source code on GitHub">Source <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="ailab-card">
             <a class="ailab-preview" href="https://luqmanulhakimdev.github.io/jago-grammar/" target="_blank" rel="noopener noreferrer" aria-label="Open Jago Grammar live website">
-              <img src="assets/images/ailabs/jago-grammar.png" alt="Preview of Jago Grammar website" width="1280" height="800" loading="lazy">
+              <img src="assets/images/ailabs/jago-grammar.webp" alt="Preview of Jago Grammar website" width="800" height="500" loading="lazy">
             </a>
             <div class="ailab-body">
               <div class="ailab-top">
@@ -624,7 +677,7 @@
           </article>
           <article class="ailab-card">
             <a class="ailab-preview" href="https://luqmanulhakimdev.github.io/system-design/" target="_blank" rel="noopener noreferrer" aria-label="Open System Design live website">
-              <img src="assets/images/ailabs/system-design.png" alt="Preview of System Design website" width="1280" height="800" loading="lazy">
+              <img src="assets/images/ailabs/system-design.webp" alt="Preview of System Design website" width="800" height="500" loading="lazy">
             </a>
             <div class="ailab-body">
               <div class="ailab-top">
@@ -642,7 +695,7 @@
           </article>
           <article class="ailab-card">
             <a class="ailab-preview" href="https://luqmanulhakimdev.github.io/insightlens-ai/" target="_blank" rel="noopener noreferrer" aria-label="Open InsightLens AI live website">
-              <img src="assets/images/ailabs/insightlens-ai.png" alt="Preview of InsightLens AI website" width="1280" height="800" loading="lazy">
+              <img src="assets/images/ailabs/insightlens-ai.webp" alt="Preview of InsightLens AI website" width="800" height="500" loading="lazy">
             </a>
             <div class="ailab-body">
               <div class="ailab-top">
@@ -660,7 +713,7 @@
           </article>
           <article class="ailab-card">
             <a class="ailab-preview" href="https://running-route-finder.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Open Running Route Finder live website">
-              <img src="assets/images/ailabs/running-route-finder.png" alt="Preview of Running Route Finder website" width="1280" height="800" loading="lazy">
+              <img src="assets/images/ailabs/running-route-finder.webp" alt="Preview of Running Route Finder website" width="800" height="500" loading="lazy">
             </a>
             <div class="ailab-body">
               <div class="ailab-top">
@@ -678,7 +731,7 @@
           </article>
           <article class="ailab-card">
             <a class="ailab-preview" href="https://luqmanulhakimdev.github.io/alquran-online/" target="_blank" rel="noopener noreferrer" aria-label="Open Al-Qur'an Online live website">
-              <img src="assets/images/ailabs/alquran-online.png" alt="Preview of Al-Qur'an Online website" width="1280" height="800" loading="lazy">
+              <img src="assets/images/ailabs/alquran-online.webp" alt="Preview of Al-Qur'an Online website" width="800" height="500" loading="lazy">
             </a>
             <div class="ailab-body">
               <div class="ailab-top">
@@ -696,7 +749,7 @@
           </article>
           <article class="ailab-card">
             <a class="ailab-preview" href="https://luqmanulhakimdev.github.io/jadwal-sholat/" target="_blank" rel="noopener noreferrer" aria-label="Open Jadwal Sholat live website">
-              <img src="assets/images/ailabs/jadwal-sholat.png" alt="Preview of Jadwal Sholat website" width="1280" height="800" loading="lazy">
+              <img src="assets/images/ailabs/jadwal-sholat.webp" alt="Preview of Jadwal Sholat website" width="800" height="500" loading="lazy">
             </a>
             <div class="ailab-body">
               <div class="ailab-top">
@@ -712,25 +765,181 @@
               </div>
             </div>
           </article>
+          <article class="ailab-card">
+            <a class="ailab-preview" href="https://luqmanulhakimdev.github.io/data-structure-algorithm/" target="_blank" rel="noopener noreferrer" aria-label="Open Data Structures &amp; Algorithms live website">
+              <img src="assets/images/ailabs/data-structure-algorithm.webp" alt="Preview of Data Structures &amp; Algorithms website" width="800" height="500" loading="lazy">
+            </a>
+            <div class="ailab-body">
+              <div class="ailab-top">
+                <span class="ailab-badge"><span class="ailab-dot" aria-hidden="true"></span> LIVE</span>
+                <span class="ailab-host">github.io</span>
+              </div>
+              <p class="project-kind">REACT · TYPESCRIPT · TAILWIND</p>
+              <h3>Data Structures &amp; Algorithms</h3>
+              <p>An interactive learning platform visualizing classic data structures and algorithms with step-by-step explanations and practice.</p>
+              <div class="ailab-actions">
+                <a class="project-link" href="https://luqmanulhakimdev.github.io/data-structure-algorithm/" target="_blank" rel="noopener noreferrer" aria-label="Visit Data Structures &amp; Algorithms live website">Visit website <span aria-hidden="true">↗</span></a>
+                <a class="ailab-source" href="https://github.com/luqmanulhakimdev/data-structure-algorithm" target="_blank" rel="noopener noreferrer" aria-label="View Data Structures &amp; Algorithms source code on GitHub">Source <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-bordered" id="ai-videos" aria-labelledby="ai-videos-title">
+      <div class="container">
+        <div class="section-heading project-heading">
+          <div>
+            <p class="eyebrow">06 / MOTION GRAPHICS</p>
+            <h2 id="ai-videos-title">AI Video <span class="accent-text">Creations.</span></h2>
+            <p class="section-intro">Short vertical tech explainers generated with AI Antigravity &amp; Remotion — published on YouTube Shorts and Instagram Reels.</p>
+          </div>
+          <div class="channel-links">
+            <a class="channel-pill channel-yt" href="https://www.youtube.com/@TheEngineer_io" target="_blank" rel="noopener noreferrer">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.2 31.2 0 0 0 0 12a31.2 31.2 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.2 31.2 0 0 0 24 12a31.2 31.2 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
+              @TheEngineer_io
+            </a>
+            <a class="channel-pill channel-ig" href="https://www.instagram.com/the_engineer.io/" target="_blank" rel="noopener noreferrer">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+              @the_engineer.io
+            </a>
+          </div>
+        </div>
+
+        <div class="videos-grid">
+          <article class="video-card">
+            <a class="video-preview" href="https://www.youtube.com/@TheEngineer_io" target="_blank" rel="noopener noreferrer" aria-label="Watch Robot Humanoid China video on YouTube">
+              <img src="assets/images/videos/robot-humanoid.webp" alt="Robot Humanoid China — dari lab sampai naik ring tinju" width="432" height="768" loading="lazy">
+              <span class="video-play-overlay" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
+              </span>
+              <span class="video-duration">1:57</span>
+            </a>
+            <div class="video-body">
+              <p class="project-kind">ROBOTICS · AI EXPLAINER</p>
+              <h3>Robot Humanoid China</h3>
+              <p>Perjalanan robot humanoid dari prototipe laboratorium hingga bekerja di pabrik dan naik ring tinju.</p>
+              <div class="video-actions">
+                <a class="project-link" href="https://www.youtube.com/@TheEngineer_io" target="_blank" rel="noopener noreferrer">YouTube <span aria-hidden="true">↗</span></a>
+                <a class="ailab-source" href="https://www.instagram.com/the_engineer.io/" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="video-card">
+            <a class="video-preview" href="https://www.youtube.com/@TheEngineer_io" target="_blank" rel="noopener noreferrer" aria-label="Watch Kisah OpenAI &amp; ChatGPT video on YouTube">
+              <img src="assets/images/videos/openai-chatgpt.webp" alt="Kisah OpenAI dan ChatGPT — 1 juta pengguna dalam 5 hari" width="432" height="768" loading="lazy">
+              <span class="video-play-overlay" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
+              </span>
+              <span class="video-duration">2:09</span>
+            </a>
+            <div class="video-body">
+              <p class="project-kind">AI · TECH HISTORY</p>
+              <h3>Kisah OpenAI &amp; ChatGPT</h3>
+              <p>Bagaimana Sam Altman dan timnya meraih 1 juta pengguna dalam 5 hari dan mengubah cara dunia bekerja dengan AI.</p>
+              <div class="video-actions">
+                <a class="project-link" href="https://www.youtube.com/@TheEngineer_io" target="_blank" rel="noopener noreferrer">YouTube <span aria-hidden="true">↗</span></a>
+                <a class="ailab-source" href="https://www.instagram.com/the_engineer.io/" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="video-card">
+            <a class="video-preview" href="https://www.youtube.com/@TheEngineer_io" target="_blank" rel="noopener noreferrer" aria-label="Watch Sejarah Apple video on YouTube">
+              <img src="assets/images/videos/apple.webp" alt="Perjalanan Apple dari nyaris bangkrut hingga $3 triliun" width="432" height="768" loading="lazy">
+              <span class="video-play-overlay" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
+              </span>
+              <span class="video-duration">1:43</span>
+            </a>
+            <div class="video-body">
+              <p class="project-kind">TECH BUSINESS · STORY</p>
+              <h3>Perjalanan Apple</h3>
+              <p>Dari garasi 1976 dan nyaris bangkrut hingga menembus valuasi $3 triliun lewat inovasi Steve Jobs &amp; eksekusi Tim Cook.</p>
+              <div class="video-actions">
+                <a class="project-link" href="https://www.youtube.com/@TheEngineer_io" target="_blank" rel="noopener noreferrer">YouTube <span aria-hidden="true">↗</span></a>
+                <a class="ailab-source" href="https://www.instagram.com/the_engineer.io/" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="video-card">
+            <a class="video-preview" href="https://www.youtube.com/@TheEngineer_io" target="_blank" rel="noopener noreferrer" aria-label="Watch Sejarah Komputer video on YouTube">
+              <img src="assets/images/videos/sejarah-komputer.webp" alt="Sejarah Komputer — dari kabel kusut ENIAC ke studio 4K dan AI" width="432" height="768" loading="lazy">
+              <span class="video-play-overlay" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
+              </span>
+              <span class="video-duration">2:41</span>
+            </a>
+            <div class="video-body">
+              <p class="project-kind">HARDWARE · ENGINEERING</p>
+              <h3>Sejarah Komputer</h3>
+              <p>Evolusi dari ENIAC 1945, penemuan PCB, transistor, chip Intel 4004, hingga era PC modern dan GPU AI.</p>
+              <div class="video-actions">
+                <a class="project-link" href="https://www.youtube.com/@TheEngineer_io" target="_blank" rel="noopener noreferrer">YouTube <span aria-hidden="true">↗</span></a>
+                <a class="ailab-source" href="https://www.instagram.com/the_engineer.io/" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="video-card">
+            <a class="video-preview" href="https://www.youtube.com/@TheEngineer_io" target="_blank" rel="noopener noreferrer" aria-label="Watch SpaceX Starlink video on YouTube">
+              <img src="assets/images/videos/spacex-starlink.webp" alt="Ide gila Starlink SpaceX — ribuan satelit internet di langit" width="432" height="768" loading="lazy">
+              <span class="video-play-overlay" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
+              </span>
+              <span class="video-duration">1:41</span>
+            </a>
+            <div class="video-body">
+              <p class="project-kind">AEROSPACE · NETWORKING</p>
+              <h3>SpaceX Starlink</h3>
+              <p>Bagaimana ide jaringan ribuan satelit orbit rendah menghubungkan internet ke seluruh penjuru bumi.</p>
+              <div class="video-actions">
+                <a class="project-link" href="https://www.youtube.com/@TheEngineer_io" target="_blank" rel="noopener noreferrer">YouTube <span aria-hidden="true">↗</span></a>
+                <a class="ailab-source" href="https://www.instagram.com/the_engineer.io/" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="video-card">
+            <a class="video-preview" href="https://www.youtube.com/@TheEngineer_io" target="_blank" rel="noopener noreferrer" aria-label="Watch Sejarah Silicon Valley video on YouTube">
+              <img src="assets/images/videos/silicon-valley.webp" alt="Sejarah Silicon Valley — dari kebun buah jadi pusat tech dunia" width="432" height="768" loading="lazy">
+              <span class="video-play-overlay" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
+              </span>
+              <span class="video-duration">1:23</span>
+            </a>
+            <div class="video-body">
+              <p class="project-kind">TECH HISTORY · STARTUPS</p>
+              <h3>Sejarah Silicon Valley</h3>
+              <p>Asal-usul lembah kebun buah di California yang berubah menjadi markas Apple, Google, Meta, dan Nvidia.</p>
+              <div class="video-actions">
+                <a class="project-link" href="https://www.youtube.com/@TheEngineer_io" target="_blank" rel="noopener noreferrer">YouTube <span aria-hidden="true">↗</span></a>
+                <a class="ailab-source" href="https://www.instagram.com/the_engineer.io/" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
     <section class="contact-section" id="contact" aria-labelledby="contact-title">
       <div class="container contact-content">
-        <p class="eyebrow">06 / LET’S CONNECT</p>
+        <p class="eyebrow">07 / LET’S CONNECT</p>
         <h2 id="contact-title">Have a good problem<br>to <span class="accent-text">solve?</span></h2>
         <p>I’m always glad to talk about engineering, collaboration, or interesting ideas.</p><a
           class="button button-primary" href="mailto:luqmanulhakim.dev@gmail.com">luqmanulhakim.dev@gmail.com <span
             aria-hidden="true">↗</span></a>
-        <div class="contact-social"><a href="https://github.com/luqmanulhakimdev" target="_blank"
-            rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a><a
-            href="https://www.linkedin.com/in/luqmanulhakimdev" target="_blank"
-            rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a><a
-            href="assets/cv/Resume - Luqmanul Hakim.pdf" download="Resume - Luqmanul Hakim.pdf" target="_blank"
-            rel="noopener noreferrer">Resume <span aria-hidden="true">↓</span></a><a
-            href="https://web.facebook.com/profile.php?id=61551891184067" target="_blank"
-            rel="noopener noreferrer">Facebook <span aria-hidden="true">↗</span></a></div>
+        <div class="contact-social">
+          <a href="https://github.com/luqmanulhakimdev" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+          <a href="https://www.linkedin.com/in/luqmanulhakimdev" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a href="https://www.youtube.com/@TheEngineer_io" target="_blank" rel="noopener noreferrer">YouTube <span aria-hidden="true">↗</span></a>
+          <a href="https://www.instagram.com/the_engineer.io/" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a>
+          <a href="https://web.facebook.com/profile.php?id=61551891184067" target="_blank" rel="noopener noreferrer">Facebook <span aria-hidden="true">↗</span></a>
+          <a href="assets/cv/Resume - Luqmanul Hakim.pdf" download="Resume - Luqmanul Hakim.pdf">Resume <span aria-hidden="true">↓</span></a>
+        </div>
       </div>
     </section>
   </main>
@@ -741,6 +950,7 @@
       <p>© <span id="year">2026</span> Luqmanul Hakim</p>
     </div>
   </footer>
+  <script src="assets/js/nav.js"></script>
   <script src="assets/js/main.js"></script>
 </body>
 

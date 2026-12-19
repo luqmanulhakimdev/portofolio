@@ -1,16 +1,9 @@
 /**
  * Intermezzo Stories Scripts
- * Handles dynamic footer year, photo lightbox viewer, 3D card tilt effect,
- * and mobile navigation toggle.
+ * Handles keyboard-accessible photo lightbox viewer and 3D card tilt effect.
  */
 
 'use strict';
-
-// Dynamic year in footer
-const yearEl = document.getElementById('year');
-if (yearEl) {
-  yearEl.textContent = new Date().getFullYear();
-}
 
 // Interactive Lightbox Modal
 (() => {
@@ -21,22 +14,40 @@ if (yearEl) {
 
   if (!lightbox || !lightboxImg) return;
 
+  let lastTrigger = null;
+
+  const openLightbox = (viewport) => {
+    const fullSrc = viewport.getAttribute('data-full');
+    const caption = viewport.getAttribute('data-caption');
+    lastTrigger = viewport;
+    lightboxImg.src = fullSrc;
+    if (lightboxCaption) {
+      lightboxCaption.textContent = caption || '';
+    }
+    lightbox.classList.add('active');
+    lightbox.setAttribute('aria-hidden', 'false');
+    if (lightboxClose) {
+      lightboxClose.focus();
+    }
+  };
+
   const closeLightbox = () => {
     lightbox.classList.remove('active');
     lightbox.setAttribute('aria-hidden', 'true');
     lightboxImg.src = '';
+    if (lastTrigger && typeof lastTrigger.focus === 'function') {
+      lastTrigger.focus();
+      lastTrigger = null;
+    }
   };
 
   document.querySelectorAll('.abstract-photo-wrapper').forEach((viewport) => {
-    viewport.addEventListener('click', () => {
-      const fullSrc = viewport.getAttribute('data-full');
-      const caption = viewport.getAttribute('data-caption');
-      lightboxImg.src = fullSrc;
-      if (lightboxCaption) {
-        lightboxCaption.textContent = caption || '';
+    viewport.addEventListener('click', () => openLightbox(viewport));
+    viewport.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openLightbox(viewport);
       }
-      lightbox.classList.add('active');
-      lightbox.setAttribute('aria-hidden', 'false');
     });
   });
 
@@ -72,60 +83,5 @@ if (yearEl) {
     container.addEventListener('mouseleave', () => {
       container.style.transform = '';
     });
-  });
-})();
-
-// Mobile Navigation Toggle
-(() => {
-  const toggle = document.getElementById('nav-toggle');
-  const navLinks = document.getElementById('primary-nav');
-  const backdrop = document.getElementById('nav-backdrop');
-
-  if (!toggle || !navLinks) return;
-
-  const openMenu = () => {
-    toggle.classList.add('is-active');
-    toggle.setAttribute('aria-expanded', 'true');
-    navLinks.classList.add('is-open');
-    if (backdrop) backdrop.classList.add('is-active');
-    document.body.classList.add('nav-open');
-  };
-
-  const closeMenu = () => {
-    toggle.classList.remove('is-active');
-    toggle.setAttribute('aria-expanded', 'false');
-    navLinks.classList.remove('is-open');
-    if (backdrop) backdrop.classList.remove('is-active');
-    document.body.classList.remove('nav-open');
-  };
-
-  toggle.addEventListener('click', () => {
-    const isOpen = toggle.classList.contains('is-active');
-    if (isOpen) {
-      closeMenu();
-    } else {
-      openMenu();
-    }
-  });
-
-  if (backdrop) {
-    backdrop.addEventListener('click', closeMenu);
-  }
-
-  navLinks.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', closeMenu);
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && toggle.classList.contains('is-active')) {
-      closeMenu();
-      toggle.focus();
-    }
-  });
-
-  window.addEventListener('resize', () => {
-    if (window.innerWidth > 768 && toggle.classList.contains('is-active')) {
-      closeMenu();
-    }
   });
 })();
