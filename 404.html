@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Byte Runner 404 — An enhanced HTML5 cyberpunk runner mini-game by Luqmanul Hakim.">
+  <meta name="theme-color" content="#0b1117">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Byte Runner 404 — Luqmanul Hakim">
+  <meta property="og:description" content="An enhanced HTML5 cyberpunk runner mini-game by Luqmanul Hakim.">
+  <meta property="og:url" content="https://luqmanulhakimdev.github.io/portofolio/game.html">
+  <title>404 Not Found · Byte Runner 404 — Luqmanul Hakim</title>
+  <link rel="canonical" href="https://luqmanulhakimdev.github.io/portofolio/game.html">
+  <link rel="icon" type="image/png" href="assets/images/ico.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@500;700;800&family=Press+Start+2P&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/game.css">
+</head>
+
+<body>
+  <!-- Header -->
+  <header class="game-header">
+    <a class="brand-link" href="index.html" title="Back to Portfolio">
+      <img src="assets/images/ico.png" alt="LH Logo" width="32" height="32">
+      <span>LH<span class="brand-dot">.</span></span>
+    </a>
+    <div class="header-actions">
+      <button class="btn-icon" id="soundToggle" title="Toggle Sound (M)" aria-label="Toggle sound">🔊</button>
+      <button class="btn-icon" id="pauseBtn" title="Pause Game (P)" aria-label="Pause game">⏸</button>
+      <a class="btn-back" href="intermezzo.html" style="border-color: rgba(117,185,238,.35); color: var(--blue); background: rgba(117,185,238,.06);">Intermezzo</a>
+      <a class="btn-back" href="index.html">← Portfolio</a>
+    </div>
+  </header>
+
+  <!-- Main Game Container -->
+  <main class="game-page-wrapper">
+    <!-- Heads-Up Display -->
+    <div class="game-hud">
+      <div class="hud-left">
+        <div class="hud-item score-val">SCORE: <span class="val" id="scoreDisplay">00000</span></div>
+        <div class="hud-item hi-val">HI: <span class="val" id="highScoreDisplay">00000</span></div>
+        <div class="hud-item">DATA: <span class="val" id="dataDisplay">0</span></div>
+      </div>
+      <div class="hud-buffs">
+        <span class="buff-badge buff-coffee" id="buffCoffee">⚡ OVERCLOCK (<span id="coffeeTimer">5s</span>)</span>
+        <span class="buff-badge buff-shield" id="buffShield">🛡️ SHIELD ACTIVE</span>
+      </div>
+    </div>
+
+    <!-- Canvas Stage -->
+    <div class="canvas-container" id="canvasContainer">
+      <canvas id="gameCanvas"></canvas>
+
+      <!-- Overlay: Start Screen -->
+      <div class="game-overlay" id="startOverlay">
+        <h1 class="overlay-title">BYTE RUNNER 404</h1>
+        <p class="overlay-subtitle">404 — Route not found. While you are here, run through memory leaks and buggy code, duck under firewalls, and grab coffee boosts!</p>
+        <button class="cyber-btn" id="startBtn">START SYSTEM [SPACE]</button>
+        <div class="controls-hint">
+          <div class="hint-chip"><span class="key-badge">SPACE / ↑</span> Jump</div>
+          <div class="hint-chip"><span class="key-badge">DOUBLE TAP</span> Double Jump</div>
+          <div class="hint-chip"><span class="key-badge">↓ / S</span> Duck &amp; Slide</div>
+          <div class="hint-chip"><span class="key-badge">P</span> Pause</div>
+        </div>
+      </div>
+
+      <!-- Overlay: Game Over Screen -->
+      <div class="game-overlay hidden" id="gameOverOverlay">
+        <h2 class="overlay-title" style="color: var(--pink); text-shadow: 0 0 16px rgba(255,94,151,.5);">SYSTEM CRASH</h2>
+        <div class="gameover-stats">
+          <div class="stat-box">
+            <div class="stat-label">Distance</div>
+            <div class="stat-number" id="finalScore">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Best Record</div>
+            <div class="stat-number" id="finalHighScore">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Data Packets</div>
+            <div class="stat-number" id="finalCoins">0</div>
+          </div>
+        </div>
+        <button class="cyber-btn" id="restartBtn">REBOOT SYSTEM [SPACE]</button>
+      </div>
+
+      <!-- Overlay: Pause Screen -->
+      <div class="game-overlay hidden" id="pauseOverlay">
+        <h2 class="overlay-title" style="color: var(--yellow);">PROCESS SUSPENDED</h2>
+        <p class="overlay-subtitle">Take a breather. Press Resume or [P] to return to execution.</p>
+        <button class="cyber-btn" id="resumeBtn">RESUME [P]</button>
+      </div>
+    </div>
+
+    <!-- Mobile Touch Controls -->
+    <div class="mobile-controls">
+      <button class="touch-btn" id="mobileJumpBtn">⬆️ JUMP / DBL JUMP</button>
+      <button class="touch-btn duck" id="mobileDuckBtn">⬇️ SLIDE / DUCK</button>
+    </div>
+
+    <!-- Legend & Rules -->
+    <div class="game-legend">
+      <div class="legend-item">
+        <div class="legend-icon" aria-label="Coffee Boost">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffd166" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="filter: drop-shadow(0 0 4px rgba(255, 209, 102, 0.45));" aria-hidden="true">
+            <path d="M17 8h1a4 4 0 1 1 0 8h-1"/>
+            <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z" fill="rgba(255, 209, 102, 0.2)"/>
+            <line x1="6" y1="2" x2="6" y2="4"/>
+            <line x1="10" y1="2" x2="10" y2="4"/>
+            <line x1="14" y1="2" x2="14" y2="4"/>
+          </svg>
+        </div>
+        <div class="legend-text">
+          <h5>Coffee Boost</h5>
+          <p>Overclock mode: Invincible speed rush for 6s.</p>
+        </div>
+      </div>
+      <div class="legend-item">
+        <div class="legend-icon" aria-label="Debug Shield">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#75b9ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="filter: drop-shadow(0 0 4px rgba(117, 185, 238, 0.45));" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="rgba(117, 185, 238, 0.2)"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </div>
+        <div class="legend-text">
+          <h5>Debug Shield</h5>
+          <p>Absorbs one collision with a bug or firewall.</p>
+        </div>
+      </div>
+      <div class="legend-item">
+        <div class="legend-icon" aria-label="Data Core">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#83e0c0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="filter: drop-shadow(0 0 4px rgba(131, 224, 192, 0.45));" aria-hidden="true">
+            <path d="M6 3h12l4 6-10 13L2 9Z" fill="rgba(131, 224, 192, 0.25)"/>
+            <path d="M11 3L8 9l4 13 4-13-3-6"/>
+            <path d="M2 9h20"/>
+          </svg>
+        </div>
+        <div class="legend-text">
+          <h5>Data Core</h5>
+          <p>Collect raw byte packets to score extra bonus points.</p>
+        </div>
+      </div>
+      <div class="legend-item">
+        <div class="legend-icon" aria-label="Bugs & Drones">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ff5e97" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="filter: drop-shadow(0 0 4px rgba(255, 94, 151, 0.45));" aria-hidden="true">
+            <rect width="8" height="14" x="8" y="6" rx="4" fill="rgba(255, 94, 151, 0.2)"/>
+            <path d="m19 7-3 2"/>
+            <path d="m5 7 3 2"/>
+            <path d="m19 19-3-2"/>
+            <path d="m5 19 3-2"/>
+            <path d="M20 13h-4"/>
+            <path d="M4 13h4"/>
+            <path d="m10 4 1 2"/>
+            <path d="m14 4-1 2"/>
+          </svg>
+        </div>
+        <div class="legend-text">
+          <h5>Bugs &amp; Drones</h5>
+          <p>Low bugs, tall glitch towers, and flying firewalls.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="assets/js/game.js"></script>
+</body>
+
+</html>
