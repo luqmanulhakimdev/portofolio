@@ -527,6 +527,27 @@ function renderSchematicSVG(type) {
         <path d="M16 58 Q32 45 68 58 L68 64 L16 64 Z" stroke-width="1.5"/>
         <line x1="16" y1="64" x2="68" y2="64" stroke="var(--accent)" stroke-width="2.2"/>
       </svg>`;
+    case 'feline':
+      return `<svg width="72" height="72" viewBox="0 0 80 80" ${common}>
+        <polygon points="55,14 60,24 52,24" stroke="var(--accent)" stroke-width="1.3"/>
+        <polygon points="65,14 68,24 61,24" stroke="var(--accent)" stroke-width="1.3"/>
+        <ellipse cx="60" cy="30" rx="8" ry="6" stroke-width="1.4"/>
+        <path d="M22,38 Q40,32 54,34 L54,46 Q38,48 22,46 Z" stroke-width="1.5"/>
+        <path d="M22,40 Q10,36 8,22" stroke="var(--accent)" stroke-width="1.5"/>
+        <polyline points="50,46 54,58 56,68" stroke-width="1.5"/>
+        <polyline points="44,46 46,58 48,68" stroke-width="1.3"/>
+        <polyline points="28,46 22,56 26,68" stroke-width="1.5"/>
+        <polyline points="22,46 16,56 20,68" stroke-width="1.3"/>
+      </svg>`;
+    case 'angel':
+      return `<svg width="72" height="72" viewBox="0 0 80 80" ${common}>
+        <circle cx="40" cy="17" r="5" stroke-width="1.4"/>
+        <path d="M33,26 Q16,10 6,20 Q12,38 28,44 Z" stroke="var(--accent)" stroke-width="1.3"/>
+        <path d="M47,26 Q64,10 74,20 Q68,38 52,44 Z" stroke="var(--accent)" stroke-width="1.3"/>
+        <rect x="33" y="24" width="14" height="20" rx="3" stroke-width="1.4"/>
+        <polyline points="36,44 31,55 36,64" stroke-width="1.5"/>
+        <polyline points="44,44 47,57 45,69" stroke-width="1.5"/>
+      </svg>`;
     default:
       return `<svg width="72" height="72" viewBox="0 0 80 80" ${common}>
         <circle cx="40" cy="14" r="6" stroke="var(--accent)" stroke-width="1.5"/>
@@ -681,10 +702,87 @@ const EDGE_MAT_DEFAULT = new THREE.LineBasicMaterial({
   opacity: 0.34
 });
 
-// Registry of all interactive meshes for raycasting, X-Ray, Isolate & Explode
-const pickableMeshes = [];
-const allPartRecords = [];
-const partAnchors = {}; // partId -> THREE.Object3D for 3D callout & camera focus
+// Multi-Unit Registry (supports switching between LH-H1 "AURA" and LH-H12 "MARSS")
+const units = {
+  aura: {
+    key: 'aura',
+    pickableMeshes: [],
+    allPartRecords: [],
+    partAnchors: {},
+    root: null,
+    rig: null,
+    dimGroup: null,
+    dimLines: [],
+    dimAnchors: { height: null, span: null },
+    PART_ORDER,
+    PART_REGISTRY,
+    CALLOUT_PARTS: [
+      { id: 'head', side: 'right' },
+      { id: 'torso', side: 'right' },
+      { id: 'battery', side: 'left' },
+      { id: 'shoulder', side: 'right' },
+      { id: 'forearm', side: 'left' },
+      { id: 'hand', side: 'right' },
+      { id: 'pelvis', side: 'right' },
+      { id: 'thigh', side: 'left' },
+      { id: 'shin', side: 'right' },
+      { id: 'foot', side: 'right' }
+    ],
+    SUBSYSTEM_PILLS: [
+      { id: 'full', label: 'FULL ASSEMBLY' },
+      { id: 'head', label: 'HEAD' },
+      { id: 'torso', label: 'TORSO' },
+      { id: 'battery', label: 'BATTERY' },
+      { id: 'shoulder', label: 'SHOULDER' },
+      { id: 'forearm', label: 'FOREARM' },
+      { id: 'hand', label: 'HAND' },
+      { id: 'pelvis', label: 'PELVIS' },
+      { id: 'thigh', label: 'THIGH' },
+      { id: 'shin', label: 'SHIN' },
+      { id: 'foot', label: 'FOOT' }
+    ],
+    MOTION_LABELS: {
+      walk: 'BIPEDAL WALKING GAIT',
+      dex: 'DEXTERITY & SENSOR DIAGNOSTIC',
+      squat: 'DYNAMIC AGILITY SQUAT TEST',
+      pose: 'CALIBRATION REFERENCE POSE'
+    },
+    MOTION_BUTTONS: [
+      { id: 'walk', label: 'WALK GAIT' },
+      { id: 'dex', label: 'DEXTERITY' },
+      { id: 'squat', label: 'AGILITY SQUAT' },
+      { id: 'pose', label: 'REF POSE' }
+    ],
+    CAM_PRESETS: {
+      iso: { azim: 0.56, elev: 0.16, dist: 3.35 },
+      front: { azim: 0.0, elev: 0.06, dist: 3.25 },
+      side: { azim: Math.PI / 2, elev: 0.06, dist: 3.25 },
+      back: { azim: Math.PI, elev: 0.08, dist: 3.25 },
+      top: { azim: 0.0, elev: 1.32, dist: 3.45 }
+    },
+    UNIT_META: {
+      title: 'HUMANOID ROBOTICS SIMULATOR',
+      rev: 'REV 04.2',
+      subtitle: 'PROTOTYPE INSPECTION & KINEMATIC BENCH · SERIES LH-H1 "AURA"',
+      unitId: 'LH-H1-04',
+      modelTag: 'MODEL LH-H1 "AURA"',
+      heightText: '1,740 mm',
+      massText: '64.40 kg',
+      dofText: '42 JOINTS',
+      peakTorqueText: '360 Nm',
+      defaultTarget: [0, 0.86, 0],
+      dimHeightText: '1,740 mm',
+      dimSpanText: '580 mm SPAN',
+      baseZoomDist: 3.35,
+      baseGrf: 631.8,
+      centerParts: ['head', 'neck', 'torso', 'battery', 'waist', 'pelvis']
+    }
+  },
+  marss: null,
+  arins: null
+};
+
+let buildTarget = units.aura;
 
 /**
  * Helper: Creates a CAD mesh with crisp technical EdgesGeometry outline and registers it
@@ -734,8 +832,8 @@ function addCadPart(parent, geometry, baseMatKey, partId, options = {}) {
   mesh.userData.partId = partId;
 
   parent.add(mesh);
-  pickableMeshes.push(mesh);
-  allPartRecords.push(record);
+  buildTarget.pickableMeshes.push(mesh);
+  buildTarget.allPartRecords.push(record);
   return mesh;
 }
 
@@ -743,7 +841,7 @@ function registerAnchor(partId, obj, offset = [0, 0, 0]) {
   const anchor = new THREE.Object3D();
   anchor.position.set(offset[0], offset[1], offset[2]);
   obj.add(anchor);
-  partAnchors[partId] = anchor;
+  buildTarget.partAnchors[partId] = anchor;
   return anchor;
 }
 
@@ -1735,10 +1833,118 @@ dimGroup.add(heightDimLine, spanDimLine);
 const dimAnchorHeight = new THREE.Vector3(-0.46, 0.92, 0);
 const dimAnchorSpan = new THREE.Vector3(0, 1.82, 0);
 
+// Finalize AURA unit registration
+units.aura.root = robotRoot;
+units.aura.rig = rig;
+units.aura.dimGroup = dimGroup;
+units.aura.dimLines = [heightDimLine, spanDimLine];
+units.aura.dimAnchors = { height: dimAnchorHeight, span: dimAnchorSpan };
+
+// Build & Register LH-H12 "MARSS" Feline Quadruped Unit (hidden initially)
+if (window.MARSS_PROTOTYPE) {
+  const mp = window.MARSS_PROTOTYPE;
+  units.marss = {
+    key: 'marss',
+    pickableMeshes: [],
+    allPartRecords: [],
+    partAnchors: {},
+    root: null,
+    rig: null,
+    dimGroup: null,
+    dimLines: [],
+    dimAnchors: { height: null, span: null },
+    PART_ORDER: mp.PART_ORDER,
+    PART_REGISTRY: mp.PART_REGISTRY,
+    CALLOUT_PARTS: mp.CALLOUT_PARTS,
+    SUBSYSTEM_PILLS: mp.SUBSYSTEM_PILLS,
+    MOTION_LABELS: mp.MOTION_LABELS,
+    MOTION_BUTTONS: mp.MOTION_BUTTONS,
+    CAM_PRESETS: mp.CAM_PRESETS,
+    UNIT_META: {
+      ...mp.UNIT_META,
+      baseGrf: 262.9,
+      centerParts: ['fhead', 'fneck', 'ftorso', 'fbattery', 'ftail']
+    }
+  };
+  buildTarget = units.marss;
+  const builtMarss = mp.buildModel({
+    THREE,
+    addCadPart,
+    registerAnchor,
+    createAnatomicalLoft,
+    createCurvedPlateGeo,
+    createTendonGeo,
+    addRotaryServoDisc,
+    build3DDimensionLine
+  });
+  units.marss.root = builtMarss.root;
+  units.marss.rig = builtMarss.rig;
+  units.marss.dimGroup = builtMarss.dimGroup;
+  units.marss.dimLines = builtMarss.dimLines;
+  units.marss.dimAnchors = builtMarss.dimAnchors;
+
+  builtMarss.root.visible = false;
+  builtMarss.dimGroup.visible = false;
+  scene.add(builtMarss.root);
+  scene.add(builtMarss.dimGroup);
+  buildTarget = units.aura;
+}
+
+// Build & Register H-H3 "ARINS" Angelic Winged Humanoid Unit (hidden initially)
+if (window.ARINS_PROTOTYPE) {
+  const ap = window.ARINS_PROTOTYPE;
+  units.arins = {
+    key: 'arins',
+    pickableMeshes: [],
+    allPartRecords: [],
+    partAnchors: {},
+    root: null,
+    rig: null,
+    dimGroup: null,
+    dimLines: [],
+    dimAnchors: { height: null, span: null },
+    PART_ORDER: ap.PART_ORDER,
+    PART_REGISTRY: ap.PART_REGISTRY,
+    CALLOUT_PARTS: ap.CALLOUT_PARTS,
+    SUBSYSTEM_PILLS: ap.SUBSYSTEM_PILLS,
+    MOTION_LABELS: ap.MOTION_LABELS,
+    MOTION_BUTTONS: ap.MOTION_BUTTONS,
+    CAM_PRESETS: ap.CAM_PRESETS,
+    UNIT_META: {
+      ...ap.UNIT_META,
+      baseGrf: 574.9,
+      centerParts: ['ahead', 'atorso', 'abattery', 'apelvis']
+    }
+  };
+  buildTarget = units.arins;
+  const builtArins = ap.buildModel({
+    THREE,
+    addCadPart,
+    registerAnchor,
+    createAnatomicalLoft,
+    createCurvedPlateGeo,
+    createTendonGeo,
+    addRotaryServoDisc,
+    build3DDimensionLine
+  });
+  units.arins.root = builtArins.root;
+  units.arins.rig = builtArins.rig;
+  units.arins.dimGroup = builtArins.dimGroup;
+  units.arins.dimLines = builtArins.dimLines;
+  units.arins.dimAnchors = builtArins.dimAnchors;
+
+  builtArins.root.visible = false;
+  builtArins.dimGroup.visible = false;
+  scene.add(builtArins.root);
+  scene.add(builtArins.dimGroup);
+  buildTarget = units.aura;
+}
+
 // ============================================================================
 // 5. SIMULATION STATE, UI BINDINGS & PART INSPECTOR RENDERING
 // ============================================================================
 const state = {
+  activeUnit: 'aura',
   selectedPart: 'full',
   hoveredPart: null,
   motionMode: 'walk', // 'walk' | 'dex' | 'squat' | 'pose'
@@ -1758,6 +1964,10 @@ const state = {
   liveCoM: { x: 0, z: 0, pitch: 0, roll: 0, loadPct: 64 }
 };
 
+function getActiveUnit() {
+  return units[state.activeUnit] || units.aura;
+}
+
 // Populate Load Bar Segments
 const loadSegmentsEl = document.getElementById('loadSegments');
 const loadSegEls = [];
@@ -1768,43 +1978,9 @@ for (let i = 0; i < 28; i++) {
   loadSegEls.push(s);
 }
 
-// Populate Select Dropdown
 const partSelectEl = document.getElementById('partSelect');
-PART_ORDER.forEach((id, idx) => {
-  const p = PART_REGISTRY[id];
-  const opt = document.createElement('option');
-  opt.value = id;
-  opt.textContent = `${String(idx).padStart(2, '0')} · ${p.code.split('//')[0].trim()} — ${p.name}`;
-  partSelectEl.appendChild(opt);
-});
-
-// Build Callout HTML Tags for Key Parts
-const CALLOUT_PARTS = [
-  { id: 'head', side: 'right' },
-  { id: 'torso', side: 'right' },
-  { id: 'battery', side: 'left' },
-  { id: 'shoulder', side: 'right' },
-  { id: 'forearm', side: 'left' },
-  { id: 'hand', side: 'right' },
-  { id: 'pelvis', side: 'right' },
-  { id: 'thigh', side: 'left' },
-  { id: 'shin', side: 'right' },
-  { id: 'foot', side: 'right' }
-];
-
-const calloutTagEls = {};
-CALLOUT_PARTS.forEach(({ id }) => {
-  const btn = document.createElement('button');
-  btn.type = 'button';
-  btn.className = 'callout-tag';
-  btn.textContent = PART_REGISTRY[id].shortLabel;
-  btn.addEventListener('click', (e) => {
-    e.stopPropagation();
-    selectPart(id, true);
-  });
-  calloutLabels.appendChild(btn);
-  calloutTagEls[id] = btn;
-});
+const subsystemBarEl = document.getElementById('subsystemBar');
+let calloutTagEls = {};
 
 // Dimension HTML Badges
 const dimHeightBadge = document.createElement('div');
@@ -1818,14 +1994,142 @@ dimSpanBadge.textContent = '580 mm SPAN';
 calloutLabels.appendChild(dimSpanBadge);
 
 /**
+ * Rebuilds part dropdown, subsystem pills, callout tags & motion labels for the active unit
+ */
+function rebuildUnitUI() {
+  const unit = getActiveUnit();
+  const meta = unit.UNIT_META;
+
+  // Header & Telemetry Metadata
+  const setText = (id, val) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = val;
+  };
+  setText('simTitle', meta.title);
+  setText('simRevTag', meta.rev);
+  setText('simSubtitle', meta.subtitle);
+  setText('simUnitId', meta.unitId);
+  setText('vpModelTag', meta.modelTag);
+  setText('statHeight', meta.heightText);
+  setText('statMass', meta.massText);
+  setText('statActiveDof', meta.dofText);
+  setText('statPeakTorque', meta.peakTorqueText);
+  setText('kinStateLabel', unit.MOTION_LABELS[state.motionMode] || unit.MOTION_LABELS.walk);
+  dimHeightBadge.textContent = meta.dimHeightText;
+  dimSpanBadge.textContent = meta.dimSpanText;
+
+  // Update motion mode button labels
+  unit.MOTION_BUTTONS.forEach(({ id, label }) => {
+    const btn = document.querySelector(`[data-motion="${id}"]`);
+    if (btn) btn.textContent = label;
+  });
+
+  // Rebuild Select Dropdown
+  partSelectEl.innerHTML = '';
+  unit.PART_ORDER.forEach((id, idx) => {
+    const p = unit.PART_REGISTRY[id];
+    const opt = document.createElement('option');
+    opt.value = id;
+    opt.textContent = `${String(idx).padStart(2, '0')} · ${p.code.split('//')[0].trim()} — ${p.name}`;
+    partSelectEl.appendChild(opt);
+  });
+
+  // Rebuild Bottom Subsystem Pills
+  if (subsystemBarEl) {
+    subsystemBarEl.innerHTML = '';
+    unit.SUBSYSTEM_PILLS.forEach(({ id, label }) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'sub-pill' + (id === state.selectedPart ? ' active' : '');
+      btn.dataset.select = id;
+      btn.textContent = label;
+      btn.addEventListener('click', () => selectPart(id, true));
+      subsystemBarEl.appendChild(btn);
+    });
+  }
+
+  // Rebuild Callout Tags (preserve dimHeightBadge & dimSpanBadge)
+  Object.values(calloutTagEls).forEach((el) => el.remove());
+  calloutTagEls = {};
+  unit.CALLOUT_PARTS.forEach(({ id }) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'callout-tag';
+    btn.textContent = unit.PART_REGISTRY[id].shortLabel;
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      selectPart(id, true);
+    });
+    calloutLabels.appendChild(btn);
+    calloutTagEls[id] = btn;
+  });
+}
+
+/**
+ * Switches between LH-H1 "AURA" (Humanoid) and LH-H12 "MARSS" (Feline Quadruped)
+ */
+function switchUnit(unitKey, instantCamera = false) {
+  if (!units[unitKey]) return;
+  state.activeUnit = unitKey;
+  state.selectedPart = 'full';
+  state.hoveredPart = null;
+  state.isolated = false;
+  const isoBtn = document.getElementById('isolateToggleBtn');
+  if (isoBtn) isoBtn.classList.remove('active');
+
+  // Toggle prototype visibility
+  Object.values(units).forEach((u) => {
+    if (!u) return;
+    const isAct = u.key === unitKey;
+    u.root.visible = isAct;
+    u.dimGroup.visible = isAct && state.showDimensions;
+  });
+
+  // Scale floor calibration ring to suit humanoid, quadruped, or winged span
+  platformRing.scale.setScalar(unitKey === 'arins' ? 1.45 : (unitKey === 'marss' ? 1.12 : 1.0));
+
+  // Update switcher tabs
+  document.querySelectorAll('.unit-btn[data-unit]').forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.unit === unitKey);
+  });
+
+  // Reset camera preset active state to ISO
+  document.querySelectorAll('[data-cam]').forEach((b) => {
+    b.classList.toggle('active', b.dataset.cam === 'iso');
+  });
+
+  rebuildUnitUI();
+  updateInspectorUI('full');
+
+  const unit = getActiveUnit();
+  const fullSpec = unit.PART_REGISTRY.full;
+  const tVec = new THREE.Vector3(...unit.UNIT_META.defaultTarget);
+  if (instantCamera) {
+    const { azim, elev } = fullSpec.camAngle;
+    const dist = fullSpec.camDist;
+    camera.position.set(
+      tVec.x + dist * Math.cos(elev) * Math.sin(azim),
+      Math.max(0.18, tVec.y + dist * Math.sin(elev)),
+      tVec.z + dist * Math.cos(elev) * Math.cos(azim)
+    );
+    controls.target.copy(tVec);
+    controls.update();
+    state.camTween = null;
+  } else {
+    tweenCameraTo(tVec, fullSpec.camDist, fullSpec.camAngle.azim, fullSpec.camAngle.elev);
+  }
+}
+
+/**
  * Updates the Right-Column Engineering Datasheet and Viewport HUD
  */
 function updateInspectorUI(partId) {
-  const spec = PART_REGISTRY[partId] || PART_REGISTRY.full;
-  const idx = PART_ORDER.indexOf(partId);
+  const unit = getActiveUnit();
+  const spec = unit.PART_REGISTRY[partId] || unit.PART_REGISTRY.full;
+  const idx = unit.PART_ORDER.indexOf(partId);
 
   partSelectEl.value = partId;
-  document.getElementById('partIndexBadge').textContent = `${String(idx).padStart(2, '0')} / ${PART_ORDER.length - 1}`;
+  document.getElementById('partIndexBadge').textContent = `${String(idx).padStart(2, '0')} / ${unit.PART_ORDER.length - 1}`;
   document.getElementById('specCode').textContent = spec.code;
   document.getElementById('specName').textContent = spec.name;
   document.getElementById('specCategory').textContent = spec.category;
@@ -1876,12 +2180,13 @@ function updateInspectorUI(partId) {
  * Applies X-Ray, Isolation, Hover, and Selection materials across all CAD meshes
  */
 function applyVisualStates() {
+  const unit = getActiveUnit();
   const isCyber = state.theme === 'cyber';
   const accentHex = isCyber ? 0x83e0c0 : 0xc92a2a;
   const xrayHex = isCyber ? 0x00f0ff : 0x0e7490;
   const defaultEdgeHex = isCyber ? 0x78a8b0 : 0x242a27;
 
-  allPartRecords.forEach((rec) => {
+  unit.allPartRecords.forEach((rec) => {
     const isSelected = state.selectedPart !== 'full' && rec.partId === state.selectedPart;
     const isHovered = state.hoveredPart && rec.partId === state.hoveredPart;
     const isDimmed = state.isolated && state.selectedPart !== 'full' && !isSelected;
@@ -1954,22 +2259,23 @@ function tweenCameraTo(targetVec, distance, azim, elev) {
 }
 
 function selectPart(partId, focusCamera = true) {
-  if (!PART_REGISTRY[partId]) return;
+  const unit = getActiveUnit();
+  if (!unit.PART_REGISTRY[partId]) return;
   state.selectedPart = partId;
   updateInspectorUI(partId);
 
   if (focusCamera) {
-    const spec = PART_REGISTRY[partId];
+    const spec = unit.PART_REGISTRY[partId];
+    const defT = unit.UNIT_META.defaultTarget;
     if (partId === 'full') {
-      tweenCameraTo(new THREE.Vector3(0, 0.86, 0), spec.camDist, spec.camAngle.azim, spec.camAngle.elev);
+      tweenCameraTo(new THREE.Vector3(...defT), spec.camDist, spec.camAngle.azim, spec.camAngle.elev);
     } else {
-      const anchor = partAnchors[partId];
-      const worldPos = new THREE.Vector3(0, 0.92, 0);
+      const anchor = unit.partAnchors[partId];
+      const worldPos = new THREE.Vector3(...defT);
       if (anchor) {
-        robotRoot.updateMatrixWorld(true);
+        unit.root.updateMatrixWorld(true);
         anchor.getWorldPosition(worldPos);
-        // Center slightly toward X=0 for torso/head, keep limb X for hands/feet
-        if (['head', 'neck', 'torso', 'battery', 'waist', 'pelvis'].includes(partId)) {
+        if (unit.UNIT_META.centerParts.includes(partId)) {
           worldPos.x = 0;
         }
       }
@@ -1995,12 +2301,13 @@ canvas.addEventListener('pointerdown', (e) => {
 });
 
 canvas.addEventListener('pointermove', (e) => {
+  const unit = getActiveUnit();
   const rect = canvas.getBoundingClientRect();
   pointerNDC.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
   pointerNDC.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
 
   raycaster.setFromCamera(pointerNDC, camera);
-  const hits = raycaster.intersectObjects(pickableMeshes, false);
+  const hits = raycaster.intersectObjects(unit.pickableMeshes, false);
 
   if (hits.length > 0) {
     const hitPartId = hits[0].object.userData.partId;
@@ -2008,7 +2315,7 @@ canvas.addEventListener('pointermove', (e) => {
       state.hoveredPart = hitPartId;
       applyVisualStates();
     }
-    const spec = PART_REGISTRY[hitPartId];
+    const spec = unit.PART_REGISTRY[hitPartId];
     if (spec) {
       tooltipEl.textContent = `${spec.shortLabel} — ${spec.name} (${spec.dimensions[1].v.split(' ')[0]} kg)`;
       tooltipEl.style.left = `${e.clientX - rect.left}px`;
@@ -2034,12 +2341,13 @@ canvas.addEventListener('pointerup', (e) => {
   const moveDist = Math.hypot(e.clientX - pointerDownPos.x, e.clientY - pointerDownPos.y);
   if (moveDist > 5) return; // Was an orbit/pan drag, not a click
 
+  const unit = getActiveUnit();
   const rect = canvas.getBoundingClientRect();
   pointerNDC.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
   pointerNDC.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
 
   raycaster.setFromCamera(pointerNDC, camera);
-  const hits = raycaster.intersectObjects(pickableMeshes, false);
+  const hits = raycaster.intersectObjects(unit.pickableMeshes, false);
   if (hits.length > 0) {
     const hitPartId = hits[0].object.userData.partId;
     selectPart(hitPartId, true);
@@ -2363,9 +2671,11 @@ function drawTelemetryCharts(nowSec) {
 
   document.getElementById('statPitchRoll').textContent =
     `${state.liveCoM.pitch >= 0 ? '+' : ''}${state.liveCoM.pitch.toFixed(1)}° / ${state.liveCoM.roll.toFixed(1)}°`;
-  const grf = (631.8 + Math.sin(nowSec * 6.2) * (state.isPlaying ? 48 : 0)).toFixed(1);
+  const activeUnit = getActiveUnit();
+  const baseGrf = activeUnit.UNIT_META.baseGrf || 631.8;
+  const grf = (baseGrf + Math.sin(nowSec * 6.2) * (state.isPlaying ? baseGrf * 0.08 : 0)).toFixed(1);
   document.getElementById('statGrf').textContent = `${grf} N`;
-  const kw = (0.48 + (loadPct / 100) * 1.65).toFixed(2);
+  const kw = ((state.activeUnit === 'marss' ? 0.24 : 0.48) + (loadPct / 100) * (state.activeUnit === 'marss' ? 0.85 : 1.65)).toFixed(2);
   document.getElementById('powerDrawVal').textContent = `${kw} kW`;
 }
 
@@ -2374,6 +2684,7 @@ function drawTelemetryCharts(nowSec) {
  */
 const tmpProj = new THREE.Vector3();
 function updateProjectedOverlays() {
+  const unit = getActiveUnit();
   const w = stageEl.clientWidth;
   const h = stageEl.clientHeight;
   if (w === 0 || h === 0) return;
@@ -2388,14 +2699,15 @@ function updateProjectedOverlays() {
   if (state.showCallouts) {
     // Project robot spine center X to push callouts cleanly outside the body silhouette
     const centerScreenX = (() => {
-      tmpProj.set(0, 0.9, 0).project(camera);
+      const defT = unit.UNIT_META.defaultTarget;
+      tmpProj.set(defT[0], defT[1], defT[2]).project(camera);
       return (tmpProj.x * 0.5 + 0.5) * w;
     })();
     const camInBack = camera.position.z < -0.15;
 
-    CALLOUT_PARTS.forEach(({ id, side }, idx) => {
+    unit.CALLOUT_PARTS.forEach(({ id, side }, idx) => {
       const tagEl = calloutTagEls[id];
-      const anchor = partAnchors[id];
+      const anchor = unit.partAnchors[id];
       if (!anchor || !tagEl) return;
 
       // Hide non-selected callouts when isolated
@@ -2404,7 +2716,7 @@ function updateProjectedOverlays() {
         return;
       }
 
-      // Occlude dorsal battery callout when viewing from front (unless selected or X-Ray)
+      // Occlude dorsal battery callout when viewing AURA from front (unless selected or X-Ray)
       if (id === 'battery' && !camInBack && !state.xray && state.selectedPart !== 'battery') {
         tagEl.style.display = 'none';
         return;
@@ -2449,9 +2761,9 @@ function updateProjectedOverlays() {
   }
 
   // Dimension Rulers visibility & 2D badges
-  dimGroup.visible = state.showDimensions;
+  unit.dimGroup.visible = state.showDimensions;
   if (state.showDimensions) {
-    tmpProj.copy(dimAnchorHeight).project(camera);
+    tmpProj.copy(unit.dimAnchors.height).project(camera);
     if (tmpProj.z < 1) {
       dimHeightBadge.style.display = 'block';
       dimHeightBadge.style.left = `${(tmpProj.x * 0.5 + 0.5) * w - 22}px`;
@@ -2460,7 +2772,7 @@ function updateProjectedOverlays() {
       dimHeightBadge.style.display = 'none';
     }
 
-    tmpProj.copy(dimAnchorSpan).project(camera);
+    tmpProj.copy(unit.dimAnchors.span).project(camera);
     if (tmpProj.z < 1) {
       dimSpanBadge.style.display = 'block';
       dimSpanBadge.style.left = `${(tmpProj.x * 0.5 + 0.5) * w}px`;
@@ -2482,7 +2794,7 @@ function updateProjectedOverlays() {
   document.getElementById('compassRose').style.transform = `rotate(${-deg}deg)`;
 
   const dist = camera.position.distanceTo(controls.target);
-  const zoomPct = Math.round((3.35 / Math.max(0.38, dist)) * 100);
+  const zoomPct = Math.round((unit.UNIT_META.baseZoomDist / Math.max(0.38, dist)) * 100);
   document.getElementById('zoomDistText').textContent = `ZOOM ${zoomPct}%`;
 }
 
@@ -2499,38 +2811,38 @@ function resizeViewport() {
 }
 window.addEventListener('resize', resizeViewport);
 
+// Prototype Switcher Buttons (LH-H1 "AURA" <-> LH-H12 "MARSS")
+document.querySelectorAll('.unit-btn[data-unit]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const targetUnit = btn.dataset.unit;
+    if (targetUnit !== state.activeUnit) {
+      switchUnit(targetUnit, false);
+    }
+  });
+});
+
 // Dropdown & Prev/Next Part Stepper
 partSelectEl.addEventListener('change', () => selectPart(partSelectEl.value, true));
 document.getElementById('prevPartBtn').addEventListener('click', () => {
-  const idx = PART_ORDER.indexOf(state.selectedPart);
-  const prevIdx = (idx - 1 + PART_ORDER.length) % PART_ORDER.length;
-  selectPart(PART_ORDER[prevIdx], true);
+  const unit = getActiveUnit();
+  const idx = unit.PART_ORDER.indexOf(state.selectedPart);
+  const prevIdx = (idx - 1 + unit.PART_ORDER.length) % unit.PART_ORDER.length;
+  selectPart(unit.PART_ORDER[prevIdx], true);
 });
 document.getElementById('nextPartBtn').addEventListener('click', () => {
-  const idx = PART_ORDER.indexOf(state.selectedPart);
-  const nextIdx = (idx + 1) % PART_ORDER.length;
-  selectPart(PART_ORDER[nextIdx], true);
-});
-
-// Bottom Subsystem Quick Pills
-document.querySelectorAll('.sub-pill').forEach((pill) => {
-  pill.addEventListener('click', () => selectPart(pill.dataset.select, true));
+  const unit = getActiveUnit();
+  const idx = unit.PART_ORDER.indexOf(state.selectedPart);
+  const nextIdx = (idx + 1) % unit.PART_ORDER.length;
+  selectPart(unit.PART_ORDER[nextIdx], true);
 });
 
 // Camera Preset Views (FRONT, SIDE, BACK, AERIAL, ISO 360°)
-const CAM_PRESETS = {
-  iso: { azim: 0.56, elev: 0.16, dist: 3.35 },
-  front: { azim: 0.0, elev: 0.06, dist: 3.25 },
-  side: { azim: Math.PI / 2, elev: 0.06, dist: 3.25 },
-  back: { azim: Math.PI, elev: 0.08, dist: 3.25 },
-  top: { azim: 0.0, elev: 1.32, dist: 3.45 }
-};
-
 document.querySelectorAll('[data-cam]').forEach((btn) => {
   btn.addEventListener('click', () => {
+    const unit = getActiveUnit();
     document.querySelectorAll('[data-cam]').forEach((b) => b.classList.remove('active'));
     btn.classList.add('active');
-    const p = CAM_PRESETS[btn.dataset.cam] || CAM_PRESETS.iso;
+    const p = unit.CAM_PRESETS[btn.dataset.cam] || unit.CAM_PRESETS.iso;
     tweenCameraTo(controls.target.clone(), p.dist, p.azim, p.elev);
   });
 });
@@ -2601,7 +2913,8 @@ explodeBtn.addEventListener('click', toggleExplode);
 const isolateBtn = document.getElementById('isolateToggleBtn');
 const toggleIsolate = () => {
   if (state.selectedPart === 'full' && !state.isolated) {
-    selectPart('torso', true);
+    const defPart = state.activeUnit === 'marss' ? 'ftorso' : (state.activeUnit === 'arins' ? 'awings' : 'torso');
+    selectPart(defPart, true);
   }
   state.isolated = !state.isolated;
   isolateBtn.classList.toggle('active', state.isolated);
@@ -2624,19 +2937,13 @@ const toggleCallouts = () => {
 calloutBtn.addEventListener('click', toggleCallouts);
 
 // Locomotion Mode & Play/Pause + Speed
-const MOTION_LABELS = {
-  walk: 'BIPEDAL WALKING GAIT',
-  dex: 'DEXTERITY & SENSOR DIAGNOSTIC',
-  squat: 'DYNAMIC AGILITY SQUAT TEST',
-  pose: 'CALIBRATION REFERENCE POSE'
-};
-
 document.querySelectorAll('[data-motion]').forEach((btn) => {
   btn.addEventListener('click', () => {
+    const unit = getActiveUnit();
     document.querySelectorAll('[data-motion]').forEach((b) => b.classList.remove('active'));
     btn.classList.add('active');
     state.motionMode = btn.dataset.motion;
-    document.getElementById('kinStateLabel').textContent = MOTION_LABELS[state.motionMode];
+    document.getElementById('kinStateLabel').textContent = unit.MOTION_LABELS[state.motionMode];
     if (!state.isPlaying) {
       state.isPlaying = true;
       updatePlayPauseUI();
@@ -2678,8 +2985,11 @@ document.getElementById('themeToggleBtn').addEventListener('click', () => {
 
   const accentColor = state.theme === 'cyber' ? 0x83e0c0 : 0xc92a2a;
   ringMat.color.setHex(accentColor);
-  heightDimLine.material.color.setHex(accentColor);
-  spanDimLine.material.color.setHex(accentColor);
+  Object.values(units).forEach((u) => {
+    if (u && u.dimLines) {
+      u.dimLines.forEach((line) => line.material.color.setHex(accentColor));
+    }
+  });
 
   applyVisualStates();
 });
@@ -2728,14 +3038,34 @@ function animate(nowMs) {
     state.simTime += dt * state.speed;
   }
 
-  // Update Robot Skeletal Kinematics
-  updateRobotKinematics(state.simTime);
+  const unit = getActiveUnit();
+
+  // Update Active Robot Skeletal Kinematics
+  if (state.activeUnit === 'marss' && units.marss && window.MARSS_PROTOTYPE) {
+    state.liveCoM = window.MARSS_PROTOTYPE.updateKinematics(
+      units.marss.rig,
+      state.simTime,
+      state.motionMode,
+      gridHelperMain,
+      state.isPlaying
+    );
+  } else if (state.activeUnit === 'arins' && units.arins && window.ARINS_PROTOTYPE) {
+    state.liveCoM = window.ARINS_PROTOTYPE.updateKinematics(
+      units.arins.rig,
+      state.simTime,
+      state.motionMode,
+      gridHelperMain,
+      state.isPlaying
+    );
+  } else {
+    updateRobotKinematics(state.simTime);
+  }
 
   // Smooth Exploded-View Layer Separation Animation
   const targetExplode = state.exploded ? 1.0 : 0.0;
   state.explodeProgress += (targetExplode - state.explodeProgress) * Math.min(1, dt * 8.5);
   if (Math.abs(targetExplode - state.explodeProgress) > 0.0005 || state.exploded) {
-    allPartRecords.forEach((rec) => {
+    unit.allPartRecords.forEach((rec) => {
       const shouldExplodePart =
         state.selectedPart === 'full' || rec.partId === state.selectedPart;
       const amt = shouldExplodePart ? state.explodeProgress : 0;
@@ -2766,8 +3096,10 @@ function animate(nowMs) {
   }
 }
 
-// Initialize
+// Initialize (supports ?unit=marss or ?unit=arins query parameter)
 resizeViewport();
-updateInspectorUI('full');
+const reqUnit = new URLSearchParams(window.location.search).get('unit');
+const initialUnit = (reqUnit && units[reqUnit]) ? reqUnit : 'aura';
+switchUnit(initialUnit, true);
 requestAnimationFrame(animate);
 })();
