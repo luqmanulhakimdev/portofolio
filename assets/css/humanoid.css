@@ -337,6 +337,26 @@ body {
   border-color: var(--ink);
 }
 
+.unit-switcher {
+  padding-right: 8px;
+  border-right: 1px solid var(--border-soft);
+}
+
+.unit-btn {
+  font-weight: 700;
+  border-color: var(--border);
+}
+
+.unit-btn.active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+[data-theme="cyber"] .unit-btn.active {
+  color: #091016;
+}
+
 .tool-btn-accent.active,
 .tool-btn.xray-on {
   background: var(--accent);

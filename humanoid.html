@@ -40,10 +40,10 @@
         </a>
         <div class="title-block">
           <div class="title-row">
-            <h1>HUMANOID ROBOTICS SIMULATOR</h1>
-            <span class="proto-tag">REV 04.2</span>
+            <h1 id="simTitle">HUMANOID ROBOTICS SIMULATOR</h1>
+            <span class="proto-tag" id="simRevTag">REV 04.2</span>
           </div>
-          <p class="subtitle">AUTONOMOUS BIPEDAL RESEARCH PLATFORM · SERIES LH-H1 "AURA"</p>
+          <p class="subtitle" id="simSubtitle">AUTONOMOUS BIPEDAL RESEARCH PLATFORM · SERIES LH-H1 "AURA"</p>
         </div>
       </div>
 
@@ -66,7 +66,7 @@
       <div class="topbar-meta">
         <div class="meta-cell">
           <span class="meta-k">UNIT ID</span>
-          <strong class="meta-v">LH-H1-04</strong>
+          <strong class="meta-v" id="simUnitId">LH-H1-04</strong>
         </div>
         <div class="meta-cell">
           <span class="meta-k">RUNTIME</span>
@@ -91,6 +91,16 @@
 
     <!-- SECONDARY COMMAND & CAMERA RIBBON -->
     <nav class="sim-toolbar" aria-label="3D Viewport and Simulation Controls">
+      <div class="tool-group unit-switcher" role="tablist" aria-label="Pilih Prototipe Robot">
+        <span class="group-label">PROTOTYPE</span>
+        <button type="button" class="tool-btn unit-btn active" data-unit="aura" role="tab" aria-selected="true">LH-H1
+          "AURA" · HUMANOID</button>
+        <button type="button" class="tool-btn unit-btn" data-unit="marss" role="tab" aria-selected="false">LH-H2 "MARSS"
+          · FELINE</button>
+        <button type="button" class="tool-btn unit-btn" data-unit="arins" role="tab" aria-selected="false">LH-H3 "ARINS"
+          · ANGEL</button>
+      </div>
+
       <div class="tool-group">
         <span class="group-label">VIEW</span>
         <button type="button" class="tool-btn active" data-cam="iso">ISO 360°</button>
@@ -102,30 +112,39 @@
 
       <div class="tool-group">
         <span class="group-label">NAVIGASI</span>
-        <button type="button" class="tool-btn active" id="modeOrbitBtn" title="Drag untuk putar 360 derajat">↻ ORBIT 360°</button>
-        <button type="button" class="tool-btn" id="modePanBtn" title="Drag untuk menggeser posisi robot (Pan)">✥ GESER (PAN)</button>
+        <button type="button" class="tool-btn active" id="modeOrbitBtn" title="Drag untuk putar 360 derajat">↻ ORBIT
+          360°</button>
+        <button type="button" class="tool-btn" id="modePanBtn" title="Drag untuk menggeser posisi robot (Pan)">✥ GESER
+          (PAN)</button>
         <button type="button" class="tool-btn" id="zoomInBtn" title="Perbesar (Zoom In)">＋ ZOOM</button>
         <button type="button" class="tool-btn" id="zoomOutBtn" title="Perkecil (Zoom Out)">－ ZOOM</button>
         <button type="button" class="tool-btn" id="autoSpinBtn" title="Putar otomatis 360 derajat">⟳ AUTO-360</button>
-        <button type="button" class="tool-btn" id="resetViewBtn" title="Reset kamera & tampilkan seluruh tubuh">⟲ RESET</button>
+        <button type="button" class="tool-btn" id="resetViewBtn" title="Reset kamera & tampilkan seluruh tubuh">⟲
+          RESET</button>
       </div>
 
       <div class="tool-group">
         <span class="group-label">INSPEKSI CAD</span>
-        <button type="button" class="tool-btn" id="xrayToggleBtn" title="Tembus pandang cangkang luar (X-Ray) [X]">X-RAY [X]</button>
-        <button type="button" class="tool-btn" id="explodeToggleBtn" title="Urai lapisan komponen (Exploded View) [E]">EXPLODE [E]</button>
-        <button type="button" class="tool-btn" id="isolateToggleBtn" title="Isolasi bagian terpilih [I]">ISOLATE [I]</button>
-        <button type="button" class="tool-btn active" id="dimToggleBtn" title="Tampilkan garis ukuran milimeter [D]">UKURAN [D]</button>
-        <button type="button" class="tool-btn active" id="calloutToggleBtn" title="Tampilkan label penunjuk bagian [C]">LABEL [C]</button>
+        <button type="button" class="tool-btn" id="xrayToggleBtn" title="Tembus pandang cangkang luar (X-Ray) [X]">X-RAY
+          [X]</button>
+        <button type="button" class="tool-btn" id="explodeToggleBtn"
+          title="Urai lapisan komponen (Exploded View) [E]">EXPLODE [E]</button>
+        <button type="button" class="tool-btn" id="isolateToggleBtn" title="Isolasi bagian terpilih [I]">ISOLATE
+          [I]</button>
+        <button type="button" class="tool-btn active" id="dimToggleBtn"
+          title="Tampilkan garis ukuran milimeter [D]">UKURAN [D]</button>
+        <button type="button" class="tool-btn active" id="calloutToggleBtn"
+          title="Tampilkan label penunjuk bagian [C]">LABEL [C]</button>
       </div>
 
-      <div class="tool-group">
+      <div class="tool-group" id="motionGroup">
         <span class="group-label">GERAKAN</span>
         <button type="button" class="tool-btn active" data-motion="walk">WALK GAIT</button>
         <button type="button" class="tool-btn" data-motion="dex">DEX CHECK</button>
         <button type="button" class="tool-btn" data-motion="squat">SQUAT</button>
         <button type="button" class="tool-btn" data-motion="pose">T-POSE</button>
-        <button type="button" class="tool-btn tool-btn-accent" id="playPauseBtn" title="Jeda / Jalankan animasi [SPACE]">⏸ PAUSE</button>
+        <button type="button" class="tool-btn tool-btn-accent" id="playPauseBtn"
+          title="Jeda / Jalankan animasi [SPACE]">⏸ PAUSE</button>
         <label class="speed-control" title="Kecepatan gerak robot">
           <span>SPD</span>
           <input type="range" id="speedSlider" min="0.2" max="2.0" step="0.1" value="1.0">
@@ -194,7 +213,7 @@
               </div>
               <div class="zmp-stat">
                 <span>TOTAL MASS</span>
-                <strong>64.40 kg</strong>
+                <strong id="statMass">64.40 kg</strong>
               </div>
               <div class="zmp-stat">
                 <span>TORSO PITCH / ROLL</span>
@@ -223,7 +242,7 @@
               </div>
               <div>
                 <span>ACTIVE DOF</span>
-                <strong>34 JOINTS</strong>
+                <strong id="statActiveDof">34 JOINTS</strong>
               </div>
               <div>
                 <span>GEAR BACKLASH</span>
@@ -232,10 +251,26 @@
             </div>
           </div>
           <div class="joint-bars">
-            <div class="jb-row"><span>CERVICAL &amp; HEAD</span><div class="jb-track"><div class="jb-fill" id="jbHead" style="width:28%"></div></div><em id="jbHeadVal">28%</em></div>
-            <div class="jb-row"><span>UPPER LIMBS (14 DOF)</span><div class="jb-track"><div class="jb-fill" id="jbArms" style="width:52%"></div></div><em id="jbArmsVal">52%</em></div>
-            <div class="jb-row"><span>SPINE &amp; HIP CRADLE</span><div class="jb-track"><div class="jb-fill" id="jbHips" style="width:68%"></div></div><em id="jbHipsVal">68%</em></div>
-            <div class="jb-row"><span>KNEE &amp; ANKLE DRIVE</span><div class="jb-track"><div class="jb-fill jb-accent" id="jbLegs" style="width:76%"></div></div><em id="jbLegsVal">76%</em></div>
+            <div class="jb-row"><span>CERVICAL &amp; HEAD</span>
+              <div class="jb-track">
+                <div class="jb-fill" id="jbHead" style="width:28%"></div>
+              </div><em id="jbHeadVal">28%</em>
+            </div>
+            <div class="jb-row"><span>UPPER LIMBS (14 DOF)</span>
+              <div class="jb-track">
+                <div class="jb-fill" id="jbArms" style="width:52%"></div>
+              </div><em id="jbArmsVal">52%</em>
+            </div>
+            <div class="jb-row"><span>SPINE &amp; HIP CRADLE</span>
+              <div class="jb-track">
+                <div class="jb-fill" id="jbHips" style="width:68%"></div>
+              </div><em id="jbHipsVal">68%</em>
+            </div>
+            <div class="jb-row"><span>KNEE &amp; ANKLE DRIVE</span>
+              <div class="jb-track">
+                <div class="jb-fill jb-accent" id="jbLegs" style="width:76%"></div>
+              </div><em id="jbLegsVal">76%</em>
+            </div>
           </div>
         </section>
       </aside>
@@ -252,16 +287,18 @@
 
           <!-- Top-Left Model Stamp -->
           <div class="vp-hud-topleft">
-            <div class="vp-model-tag">MODEL LH-H1 "AURA"</div>
+            <div class="vp-model-tag" id="vpModelTag">MODEL LH-H1 "AURA"</div>
             <div class="vp-selected-tag" id="vpActivePartTag">FULL ASSEMBLY · 1,740 × 580 × 310 mm</div>
-            <div class="vp-hint">DRAG: PUTAR 360° · RIGHT-DRAG / TOMBOL GESER: PAN · SCROLL: ZOOM · KLIK BAGIAN ROBOT: DETAIL</div>
+            <div class="vp-hint">DRAG: PUTAR 360° · RIGHT-DRAG / TOMBOL GESER: PAN · SCROLL: ZOOM · KLIK BAGIAN ROBOT:
+              DETAIL</div>
           </div>
 
           <!-- Top-Right 360° Dynamic Compass & Zoom Readout -->
           <div class="vp-hud-topright" aria-hidden="true">
             <div class="compass-box">
               <svg id="compassRose" width="54" height="54" viewBox="0 0 60 60">
-                <circle cx="30" cy="30" r="24" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 3" opacity="0.55" />
+                <circle cx="30" cy="30" r="24" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 3"
+                  opacity="0.55" />
                 <line x1="30" y1="4" x2="30" y2="56" stroke="currentColor" stroke-width="0.8" opacity="0.35" />
                 <line x1="4" y1="30" x2="56" y2="30" stroke="currentColor" stroke-width="0.8" opacity="0.35" />
                 <polygon points="30,7 26,18 34,18" class="compass-north" />
@@ -279,13 +316,14 @@
 
           <!-- Bottom-Left Kinematics Cycle Status -->
           <div class="vp-hud-bottomleft">
-            <span class="vp-status-small">KINEMATIC STATE: <strong id="kinStateLabel">BIPEDAL WALKING GAIT</strong></span>
+            <span class="vp-status-small">KINEMATIC STATE: <strong id="kinStateLabel">BIPEDAL WALKING
+                GAIT</strong></span>
             <div class="vp-cycle-title" id="vpCycleTitle">FULL ASSEMBLY</div>
             <div class="vp-cycle-sub" id="vpCycleSub">34-DOF ACTUATED ENDOSKELETON · CLICK ANY PART TO INSPECT</div>
           </div>
 
           <!-- Bottom Subsystem Quick-Selector Bar -->
-          <div class="vp-subsystem-bar" role="toolbar" aria-label="Subsystem Filter">
+          <div class="vp-subsystem-bar" id="subsystemBar" role="toolbar" aria-label="Subsystem Filter">
             <button type="button" class="sub-pill active" data-select="full">FULL ASSEMBLY</button>
             <button type="button" class="sub-pill" data-select="head">HEAD &amp; LIDAR</button>
             <button type="button" class="sub-pill" data-select="torso">TORSO CORE</button>
@@ -315,12 +353,14 @@
             </div>
             <div class="donut-box">
               <svg width="96" height="96" viewBox="0 0 100 100" aria-hidden="true">
-                <circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-opacity="0.14" stroke-width="11" />
+                <circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-opacity="0.14"
+                  stroke-width="11" />
                 <circle cx="50" cy="50" r="40" fill="none" class="donut-seg-accent" stroke-width="11"
                   stroke-dasharray="135 251.2" stroke-dashoffset="0" transform="rotate(-90 50 50)" />
                 <circle cx="50" cy="50" r="40" fill="none" class="donut-seg-dark" stroke-width="11"
                   stroke-dasharray="78 251.2" stroke-dashoffset="-138" transform="rotate(-90 50 50)" />
-                <circle cx="50" cy="50" r="29" fill="none" stroke="currentColor" stroke-opacity="0.25" stroke-width="1.5" />
+                <circle cx="50" cy="50" r="29" fill="none" stroke="currentColor" stroke-opacity="0.25"
+                  stroke-width="1.5" />
               </svg>
               <div class="donut-center">
                 <strong>86%</strong>
@@ -351,9 +391,11 @@
           <header class="card-hdr">
             <h2>SPESIFIKASI KOMPONEN &amp; MATERIAL</h2>
             <div class="part-stepper">
-              <button type="button" class="step-btn" id="prevPartBtn" title="Bagian sebelumnya" aria-label="Previous part">◀</button>
+              <button type="button" class="step-btn" id="prevPartBtn" title="Bagian sebelumnya"
+                aria-label="Previous part">◀</button>
               <span id="partIndexBadge">00 / 13</span>
-              <button type="button" class="step-btn" id="nextPartBtn" title="Bagian berikutnya" aria-label="Next part">▶</button>
+              <button type="button" class="step-btn" id="nextPartBtn" title="Bagian berikutnya"
+                aria-label="Next part">▶</button>
             </div>
           </header>
 
@@ -394,6 +436,8 @@
 
   <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="assets/js/marss-cat.js"></script>
+  <script src="assets/js/arins-angel.js"></script>
   <script src="assets/js/humanoid.js"></script>
 </body>
 
