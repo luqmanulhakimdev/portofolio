@@ -93,8 +93,7 @@
       <div class="hero-visual">
         <div class="portrait-frame"><img src="assets/images/me.jpeg" alt="Luqmanul Hakim outdoors in the mountains" width="460"
             height="460"></div>
-        <div class="visual-note"><span class="note-mark" aria-hidden="true">↳</span><span>Web applications<br>&amp;
-            backend systems</span></div>
+        <div class="visual-note"><span class="note-mark" aria-hidden="true">↳</span><span>9+ yrs in engineering<br>Surabaya · East Java</span></div>
         <div class="orbit orbit-one" aria-hidden="true"></div>
         <div class="orbit orbit-two" aria-hidden="true"></div>
       </div>
@@ -638,7 +637,9 @@
           <h2 id="ai-labs-title">AI <span class="accent-text">Labs.</span></h2>
           <p class="section-intro">Live web applications and interactive portfolios built with AI-assisted development.</p>
         </div>
-        <div class="ailabs-grid">
+      </div>
+      <div class="ailabs-slider-wrap">
+        <div class="ailabs-grid" id="ailabs-track" tabindex="0" role="region" aria-label="AI Labs showcase slider">
           <article class="ailab-card">
             <a class="ailab-preview" href="humanoid.html" aria-label="Open Humanoid Robotics Simulator 3D Prototype">
               <img src="assets/images/ailabs/humanoid-sim.webp" alt="Preview of 3D Humanoid Robotics Simulator LH-H1" width="800" height="500" loading="lazy">
@@ -784,6 +785,13 @@
             </div>
           </article>
         </div>
+        <div class="container ailabs-slider-controls">
+          <span class="ailabs-counter" id="ailabs-counter" aria-live="polite">01 / 08</span>
+          <div class="ailabs-nav-group">
+            <button class="ailabs-nav-btn" id="ailabs-prev" type="button" aria-label="Previous AI Lab slide">←</button>
+            <button class="ailabs-nav-btn" id="ailabs-next" type="button" aria-label="Next AI Lab slide">→</button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -807,123 +815,137 @@
           </div>
         </div>
 
-        <div class="videos-grid">
-          <article class="video-card">
-            <a class="video-preview" href="https://www.youtube.com/@TheEngineer_io" target="_blank" rel="noopener noreferrer" aria-label="Watch Robot Humanoid China video on YouTube">
-              <img src="assets/images/videos/robot-humanoid.webp" alt="Robot Humanoid China — dari lab sampai naik ring tinju" width="432" height="768" loading="lazy">
-              <span class="video-play-overlay" aria-hidden="true">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
-              </span>
-              <span class="video-duration">1:57</span>
-            </a>
-            <div class="video-body">
-              <p class="project-kind">ROBOTICS · AI EXPLAINER</p>
+        <div class="videos-stack" id="videos-stack" role="list" aria-label="AI Video Creations stacked deck">
+          <article class="video-card" role="button" tabindex="0"
+            data-title="Robot Humanoid China"
+            data-kind="ROBOTICS · AI EXPLAINER"
+            data-duration="1:57"
+            data-desc="Perjalanan robot humanoid dari prototipe laboratorium hingga bekerja di pabrik dan naik ring tinju."
+            data-img="assets/images/videos/robot-humanoid.webp"
+            data-yt="https://www.youtube.com/@TheEngineer_io"
+            data-ig="https://www.instagram.com/the_engineer.io/"
+            aria-label="Inspect Robot Humanoid China video card">
+            <img src="assets/images/videos/robot-humanoid.webp" alt="Robot Humanoid China — dari lab sampai naik ring tinju" width="432" height="768" loading="lazy">
+            <span class="video-duration">1:57</span>
+            <div class="video-card-overlay">
+              <span class="video-card-kicker">ROBOTICS</span>
               <h3>Robot Humanoid China</h3>
-              <p>Perjalanan robot humanoid dari prototipe laboratorium hingga bekerja di pabrik dan naik ring tinju.</p>
-              <div class="video-actions">
-                <a class="project-link" href="https://www.youtube.com/@TheEngineer_io" target="_blank" rel="noopener noreferrer">YouTube <span aria-hidden="true">↗</span></a>
-                <a class="ailab-source" href="https://www.instagram.com/the_engineer.io/" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a>
-              </div>
             </div>
           </article>
 
-          <article class="video-card">
-            <a class="video-preview" href="https://www.youtube.com/@TheEngineer_io" target="_blank" rel="noopener noreferrer" aria-label="Watch Kisah OpenAI &amp; ChatGPT video on YouTube">
-              <img src="assets/images/videos/openai-chatgpt.webp" alt="Kisah OpenAI dan ChatGPT — 1 juta pengguna dalam 5 hari" width="432" height="768" loading="lazy">
-              <span class="video-play-overlay" aria-hidden="true">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
-              </span>
-              <span class="video-duration">2:09</span>
-            </a>
-            <div class="video-body">
-              <p class="project-kind">AI · TECH HISTORY</p>
+          <article class="video-card" role="button" tabindex="0"
+            data-title="Kisah OpenAI & ChatGPT"
+            data-kind="AI · TECH HISTORY"
+            data-duration="2:09"
+            data-desc="Bagaimana Sam Altman dan timnya meraih 1 juta pengguna dalam 5 hari dan mengubah cara dunia bekerja dengan AI."
+            data-img="assets/images/videos/openai-chatgpt.webp"
+            data-yt="https://www.youtube.com/@TheEngineer_io"
+            data-ig="https://www.instagram.com/the_engineer.io/"
+            aria-label="Inspect Kisah OpenAI & ChatGPT video card">
+            <img src="assets/images/videos/openai-chatgpt.webp" alt="Kisah OpenAI dan ChatGPT — 1 juta pengguna dalam 5 hari" width="432" height="768" loading="lazy">
+            <span class="video-duration">2:09</span>
+            <div class="video-card-overlay">
+              <span class="video-card-kicker">AI HISTORY</span>
               <h3>Kisah OpenAI &amp; ChatGPT</h3>
-              <p>Bagaimana Sam Altman dan timnya meraih 1 juta pengguna dalam 5 hari dan mengubah cara dunia bekerja dengan AI.</p>
-              <div class="video-actions">
-                <a class="project-link" href="https://www.youtube.com/@TheEngineer_io" target="_blank" rel="noopener noreferrer">YouTube <span aria-hidden="true">↗</span></a>
-                <a class="ailab-source" href="https://www.instagram.com/the_engineer.io/" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a>
-              </div>
             </div>
           </article>
 
-          <article class="video-card">
-            <a class="video-preview" href="https://www.youtube.com/@TheEngineer_io" target="_blank" rel="noopener noreferrer" aria-label="Watch Sejarah Apple video on YouTube">
-              <img src="assets/images/videos/apple.webp" alt="Perjalanan Apple dari nyaris bangkrut hingga $3 triliun" width="432" height="768" loading="lazy">
-              <span class="video-play-overlay" aria-hidden="true">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
-              </span>
-              <span class="video-duration">1:43</span>
-            </a>
-            <div class="video-body">
-              <p class="project-kind">TECH BUSINESS · STORY</p>
+          <article class="video-card" role="button" tabindex="0"
+            data-title="Perjalanan Apple"
+            data-kind="TECH BUSINESS · STORY"
+            data-duration="1:43"
+            data-desc="Dari garasi 1976 dan nyaris bangkrut hingga menembus valuasi $3 triliun lewat inovasi Steve Jobs &amp; eksekusi Tim Cook."
+            data-img="assets/images/videos/apple.webp"
+            data-yt="https://www.youtube.com/@TheEngineer_io"
+            data-ig="https://www.instagram.com/the_engineer.io/"
+            aria-label="Inspect Perjalanan Apple video card">
+            <img src="assets/images/videos/apple.webp" alt="Perjalanan Apple dari nyaris bangkrut hingga $3 triliun" width="432" height="768" loading="lazy">
+            <span class="video-duration">1:43</span>
+            <div class="video-card-overlay">
+              <span class="video-card-kicker">TECH BUSINESS</span>
               <h3>Perjalanan Apple</h3>
-              <p>Dari garasi 1976 dan nyaris bangkrut hingga menembus valuasi $3 triliun lewat inovasi Steve Jobs &amp; eksekusi Tim Cook.</p>
-              <div class="video-actions">
-                <a class="project-link" href="https://www.youtube.com/@TheEngineer_io" target="_blank" rel="noopener noreferrer">YouTube <span aria-hidden="true">↗</span></a>
-                <a class="ailab-source" href="https://www.instagram.com/the_engineer.io/" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a>
-              </div>
             </div>
           </article>
 
-          <article class="video-card">
-            <a class="video-preview" href="https://www.youtube.com/@TheEngineer_io" target="_blank" rel="noopener noreferrer" aria-label="Watch Sejarah Komputer video on YouTube">
-              <img src="assets/images/videos/sejarah-komputer.webp" alt="Sejarah Komputer — dari kabel kusut ENIAC ke studio 4K dan AI" width="432" height="768" loading="lazy">
-              <span class="video-play-overlay" aria-hidden="true">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
-              </span>
-              <span class="video-duration">2:41</span>
-            </a>
-            <div class="video-body">
-              <p class="project-kind">HARDWARE · ENGINEERING</p>
+          <article class="video-card" role="button" tabindex="0"
+            data-title="Sejarah Komputer"
+            data-kind="HARDWARE · ENGINEERING"
+            data-duration="2:41"
+            data-desc="Evolusi dari ENIAC 1945, penemuan PCB, transistor, chip Intel 4004, hingga era PC modern dan GPU AI."
+            data-img="assets/images/videos/sejarah-komputer.webp"
+            data-yt="https://www.youtube.com/@TheEngineer_io"
+            data-ig="https://www.instagram.com/the_engineer.io/"
+            aria-label="Inspect Sejarah Komputer video card">
+            <img src="assets/images/videos/sejarah-komputer.webp" alt="Sejarah Komputer — dari kabel kusut ENIAC ke studio 4K dan AI" width="432" height="768" loading="lazy">
+            <span class="video-duration">2:41</span>
+            <div class="video-card-overlay">
+              <span class="video-card-kicker">HARDWARE</span>
               <h3>Sejarah Komputer</h3>
-              <p>Evolusi dari ENIAC 1945, penemuan PCB, transistor, chip Intel 4004, hingga era PC modern dan GPU AI.</p>
-              <div class="video-actions">
-                <a class="project-link" href="https://www.youtube.com/@TheEngineer_io" target="_blank" rel="noopener noreferrer">YouTube <span aria-hidden="true">↗</span></a>
-                <a class="ailab-source" href="https://www.instagram.com/the_engineer.io/" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a>
-              </div>
             </div>
           </article>
 
-          <article class="video-card">
-            <a class="video-preview" href="https://www.youtube.com/@TheEngineer_io" target="_blank" rel="noopener noreferrer" aria-label="Watch SpaceX Starlink video on YouTube">
-              <img src="assets/images/videos/spacex-starlink.webp" alt="Ide gila Starlink SpaceX — ribuan satelit internet di langit" width="432" height="768" loading="lazy">
-              <span class="video-play-overlay" aria-hidden="true">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
-              </span>
-              <span class="video-duration">1:41</span>
-            </a>
-            <div class="video-body">
-              <p class="project-kind">AEROSPACE · NETWORKING</p>
+          <article class="video-card" role="button" tabindex="0"
+            data-title="SpaceX Starlink"
+            data-kind="AEROSPACE · NETWORKING"
+            data-duration="1:41"
+            data-desc="Bagaimana ide jaringan ribuan satelit orbit rendah menghubungkan internet ke seluruh penjuru bumi."
+            data-img="assets/images/videos/spacex-starlink.webp"
+            data-yt="https://www.youtube.com/@TheEngineer_io"
+            data-ig="https://www.instagram.com/the_engineer.io/"
+            aria-label="Inspect SpaceX Starlink video card">
+            <img src="assets/images/videos/spacex-starlink.webp" alt="Ide gila Starlink SpaceX — ribuan satelit internet di langit" width="432" height="768" loading="lazy">
+            <span class="video-duration">1:41</span>
+            <div class="video-card-overlay">
+              <span class="video-card-kicker">AEROSPACE</span>
               <h3>SpaceX Starlink</h3>
-              <p>Bagaimana ide jaringan ribuan satelit orbit rendah menghubungkan internet ke seluruh penjuru bumi.</p>
-              <div class="video-actions">
-                <a class="project-link" href="https://www.youtube.com/@TheEngineer_io" target="_blank" rel="noopener noreferrer">YouTube <span aria-hidden="true">↗</span></a>
-                <a class="ailab-source" href="https://www.instagram.com/the_engineer.io/" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a>
-              </div>
             </div>
           </article>
 
-          <article class="video-card">
-            <a class="video-preview" href="https://www.youtube.com/@TheEngineer_io" target="_blank" rel="noopener noreferrer" aria-label="Watch Sejarah Silicon Valley video on YouTube">
-              <img src="assets/images/videos/silicon-valley.webp" alt="Sejarah Silicon Valley — dari kebun buah jadi pusat tech dunia" width="432" height="768" loading="lazy">
-              <span class="video-play-overlay" aria-hidden="true">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
-              </span>
-              <span class="video-duration">1:23</span>
-            </a>
-            <div class="video-body">
-              <p class="project-kind">TECH HISTORY · STARTUPS</p>
+          <article class="video-card" role="button" tabindex="0"
+            data-title="Sejarah Silicon Valley"
+            data-kind="TECH HISTORY · STARTUPS"
+            data-duration="1:23"
+            data-desc="Asal-usul lembah kebun buah di California yang berubah menjadi markas Apple, Google, Meta, dan Nvidia."
+            data-img="assets/images/videos/silicon-valley.webp"
+            data-yt="https://www.youtube.com/@TheEngineer_io"
+            data-ig="https://www.instagram.com/the_engineer.io/"
+            aria-label="Inspect Sejarah Silicon Valley video card">
+            <img src="assets/images/videos/silicon-valley.webp" alt="Sejarah Silicon Valley — dari kebun buah jadi pusat tech dunia" width="432" height="768" loading="lazy">
+            <span class="video-duration">1:23</span>
+            <div class="video-card-overlay">
+              <span class="video-card-kicker">STARTUPS</span>
               <h3>Sejarah Silicon Valley</h3>
-              <p>Asal-usul lembah kebun buah di California yang berubah menjadi markas Apple, Google, Meta, dan Nvidia.</p>
-              <div class="video-actions">
-                <a class="project-link" href="https://www.youtube.com/@TheEngineer_io" target="_blank" rel="noopener noreferrer">YouTube <span aria-hidden="true">↗</span></a>
-                <a class="ailab-source" href="https://www.instagram.com/the_engineer.io/" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a>
-              </div>
             </div>
           </article>
         </div>
+        <p class="videos-stack-hint">Hover to fan · Click any card to zoom &amp; watch</p>
       </div>
     </section>
+
+    <!-- Video Card Zoom Popup Modal -->
+    <div class="video-modal" id="videoModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle">
+      <div class="video-modal-dialog">
+        <button class="video-modal-close" id="videoModalClose" type="button" aria-label="Close video popup">✕</button>
+        <div class="video-modal-media">
+          <img id="videoModalImg" src="" alt="">
+          <span class="video-modal-duration" id="videoModalDuration"></span>
+        </div>
+        <div class="video-modal-info">
+          <p class="project-kind" id="videoModalKind"></p>
+          <h3 id="videoModalTitle"></h3>
+          <p class="video-modal-desc" id="videoModalDesc"></p>
+          <div class="video-modal-links">
+            <a class="button button-small button-primary" id="videoModalYt" href="https://www.youtube.com/@TheEngineer_io" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+            <a class="button button-small button-outline" id="videoModalIg" href="https://www.instagram.com/the_engineer.io/" target="_blank" rel="noopener noreferrer">Instagram Reels ↗</a>
+          </div>
+          <div class="video-modal-nav">
+            <button class="ailabs-nav-btn" id="videoModalPrev" type="button" aria-label="Previous video">←</button>
+            <span class="ailabs-counter" id="videoModalCounter">01 / 06</span>
+            <button class="ailabs-nav-btn" id="videoModalNext" type="button" aria-label="Next video">→</button>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <section class="contact-section" id="contact" aria-labelledby="contact-title">
       <div class="container contact-content">
@@ -952,6 +974,7 @@
   </footer>
   <script src="assets/js/nav.js"></script>
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/scroll-fx.js"></script>
 </body>
 
 </html>

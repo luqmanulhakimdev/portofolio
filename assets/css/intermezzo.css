@@ -27,6 +27,39 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 86px;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(131, 224, 192, 0.45) #0b1117;
+}
+html.is-scrolling {
+  scrollbar-color: rgba(131, 224, 192, 0.85) #0e161e;
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: linear-gradient(180deg, #0b1117 0%, #0e161e 50%, #0b1117 100%);
+  border-left: 1px solid rgba(199, 223, 224, 0.06);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(131, 224, 192, 0.48), rgba(117, 185, 238, 0.54));
+  border-radius: 999px;
+  border: 2px solid #0b1117;
+  background-clip: padding-box;
+}
+html.is-scrolling::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(131, 224, 192, 0.85), rgba(117, 185, 238, 0.85), rgba(255, 159, 67, 0.72));
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #83e0c0, #75b9ee, #ff9f43);
+  border-width: 1.5px;
+}
+::-webkit-scrollbar-thumb:active {
+  background: linear-gradient(180deg, #9af0d2, #8cc8f5, #ffb56b);
+}
+::-webkit-scrollbar-corner {
+  background: #0b1117;
 }
 
 body {
@@ -988,5 +1021,231 @@ a {
 
   .stories-container {
     gap: 65px;
+  }
+}
+
+/* ==========================================================================
+   SMOOTH SCROLL ANIMATIONS & MICRO-INTERACTIONS (GPU-COMPOSITED)
+   ========================================================================== */
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2.5px;
+  z-index: 120;
+  background: linear-gradient(90deg, var(--mint), var(--blue), var(--orange));
+  box-shadow: 0 0 12px rgba(131, 224, 192, 0.5);
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.site-header {
+  transition: background 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+}
+.site-header.is-scrolled {
+  background: rgba(11, 17, 23, 0.92);
+  border-bottom-color: rgba(131, 224, 192, 0.22);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+/* Subtle GPU Editorial Parallax on Story Backdrops & Media Columns */
+.story-row .glow-backdrop {
+  transform: translate3d(-50%, calc(-50% + var(--parallax-y, 0px)), 0);
+  will-change: transform;
+}
+.story-row .story-media-col.is-visible {
+  transform: translate3d(0, var(--parallax-y, 0px), 0);
+}
+
+/* Page Load / Reload Popout Entrance Choreography */
+@keyframes fxLoadPopout {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale(0.91);
+  }
+  68% {
+    opacity: 1;
+    transform: translate3d(0, -3px, 0) scale(1.018);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+@keyframes fxHeaderPopout {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -14px, 0) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+.js-scroll-fx .site-header.fx-header-pop {
+  animation: fxHeaderPopout 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.js-scroll-fx .fx-reveal.fx-load-pop {
+  animation: fxLoadPopout 0.72s cubic-bezier(0.22, 1, 0.36, 1) var(--fx-delay, 0ms) both;
+}
+
+/* Bidirectional Zoom-In / Zoom-Out Scroll Reveal Choreography */
+.js-scroll-fx .fx-reveal {
+  opacity: 0;
+  transition:
+    opacity 0.54s cubic-bezier(0.22, 1, 0.36, 1) 0ms,
+    transform 0.58s cubic-bezier(0.22, 1, 0.36, 1) 0ms;
+  will-change: opacity, transform;
+}
+.js-scroll-fx .fx-reveal.fx-up,
+.js-scroll-fx .fx-reveal.fx-out-bottom {
+  transform: translate3d(0, 28px, 0) scale(0.92);
+}
+.js-scroll-fx .fx-reveal.fx-out-top {
+  transform: translate3d(0, -26px, 0) scale(0.92);
+}
+.js-scroll-fx .fx-reveal.fx-left {
+  transform: translate3d(-32px, 0, 0) scale(0.93);
+}
+.js-scroll-fx .fx-reveal.fx-left.fx-out-top {
+  transform: translate3d(-26px, -18px, 0) scale(0.92);
+}
+.js-scroll-fx .fx-reveal.fx-right {
+  transform: translate3d(32px, 0, 0) scale(0.93);
+}
+.js-scroll-fx .fx-reveal.fx-right.fx-out-top {
+  transform: translate3d(26px, -18px, 0) scale(0.92);
+}
+.js-scroll-fx .fx-reveal.fx-scale {
+  transform: translate3d(0, 16px, 0) scale(0.9);
+}
+.js-scroll-fx .fx-reveal.fx-scale.fx-out-top {
+  transform: translate3d(0, -16px, 0) scale(0.9);
+}
+.js-scroll-fx .fx-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--fx-delay, 0ms),
+    transform 0.74s cubic-bezier(0.16, 1, 0.3, 1) var(--fx-delay, 0ms);
+}
+
+/* Whisper-Soft Cursor Spotlight Sheen on Spec Items */
+.fx-spotlight {
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+.fx-spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    240px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(131, 224, 192, 0.12),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 0.28s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+.fx-spotlight:hover {
+  border-color: rgba(131, 224, 192, 0.34);
+  transform: translateY(-2px);
+}
+.fx-spotlight:hover::before {
+  opacity: 1;
+}
+.fx-spotlight > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Floating Back-to-Top Button with Live Circular Progress Ring */
+.back-to-top {
+  position: fixed;
+  right: 24px;
+  bottom: 26px;
+  z-index: 95;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(15, 23, 31, 0.86);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--mint);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(0, 14px, 0) scale(0.9);
+  transition:
+    opacity 0.28s ease,
+    visibility 0.28s ease,
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.2s ease;
+}
+.back-to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+.back-to-top:hover {
+  background: rgba(22, 36, 46, 0.96);
+  transform: translate3d(0, -3px, 0) scale(1.05);
+}
+.back-to-top-ring {
+  position: absolute;
+  inset: 0;
+  width: 44px;
+  height: 44px;
+  transform: rotate(-90deg);
+}
+.back-to-top-ring circle {
+  fill: none;
+  stroke-width: 2.2;
+}
+.back-to-top-ring .ring-track {
+  stroke: rgba(199, 223, 224, 0.14);
+}
+.back-to-top-ring .ring-fill {
+  stroke: var(--mint);
+  stroke-linecap: round;
+  transition: stroke-dashoffset 80ms linear;
+}
+.back-to-top-arrow {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+@media (max-width: 768px) {
+  .back-to-top {
+    right: 16px;
+    bottom: 18px;
+    width: 40px;
+    height: 40px;
+  }
+  .back-to-top-ring {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }

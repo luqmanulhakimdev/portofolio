@@ -1243,3 +1243,199 @@ body {
     text-align: center;
   }
 }
+
+/* ==========================================================================
+   NEXT-GEN DESIGN MOCKUPS MODAL (COMING SOON · 5 BLUEPRINTS)
+   ========================================================================== */
+.mockup-open-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-color: var(--accent) !important;
+  color: var(--accent) !important;
+}
+.mockup-open-btn:hover {
+  background: var(--accent) !important;
+  color: #fff !important;
+}
+[data-theme="cyber"] .mockup-open-btn:hover {
+  color: #091016 !important;
+}
+.coming-pill {
+  font-size: 8px;
+  padding: 1px 5px;
+  border-radius: 2px;
+  background: var(--accent);
+  color: #fff;
+  letter-spacing: 0.06em;
+}
+[data-theme="cyber"] .coming-pill {
+  color: #091016;
+}
+.mockup-open-btn:hover .coming-pill {
+  background: rgba(0, 0, 0, 0.22);
+  color: inherit;
+}
+
+.mockup-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: rgba(14, 18, 20, 0.82);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.22s ease, visibility 0.22s ease;
+}
+.mockup-modal.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+.mockup-dialog {
+  width: min(1160px, 100%);
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--panel);
+  color: var(--ink);
+  border: 1.5px solid var(--border-strong);
+  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+  transform: scale(0.95) translateY(12px);
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mockup-modal.is-open .mockup-dialog {
+  transform: scale(1) translateY(0);
+}
+.mockup-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel-alt);
+}
+.mockup-hdr-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.mockup-badge {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 3px 7px;
+  background: var(--accent);
+  color: #fff;
+}
+[data-theme="cyber"] .mockup-badge {
+  color: #091016;
+}
+.mockup-hdr h2 {
+  margin: 0;
+  font-family: "Manrope", sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+.mockup-hdr-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.mockup-counter {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-mid);
+}
+.mockup-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel);
+}
+.mockup-tab {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  background: var(--panel-alt);
+  color: var(--ink);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.mockup-tab:hover {
+  border-color: var(--accent);
+}
+.mockup-tab.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+[data-theme="cyber"] .mockup-tab.active {
+  color: #091016;
+}
+.mockup-stage {
+  flex: 1;
+  min-height: 260px;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: var(--bg);
+  overflow: auto;
+}
+.mockup-stage img {
+  display: block;
+  max-width: 100%;
+  max-height: 62vh;
+  width: auto;
+  height: auto;
+  border: 1px solid var(--border);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
+}
+.mockup-ftr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--border);
+  background: var(--panel-alt);
+}
+.mockup-meta strong {
+  display: block;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11.5px;
+  color: var(--accent);
+  margin-bottom: 3px;
+}
+.mockup-meta p {
+  margin: 0;
+  font-size: 12px;
+  color: var(--ink-mid);
+  line-height: 1.45;
+}
+.mockup-nav {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+@media (max-width: 680px) {
+  .mockup-ftr {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

@@ -22,6 +22,185 @@
   });
 })();
 
+// AI Labs Horizontal Showcase Slider (Buttons, Counter & Smooth Drag-to-Scroll)
+(() => {
+  const track = document.getElementById('ailabs-track');
+  const prevBtn = document.getElementById('ailabs-prev');
+  const nextBtn = document.getElementById('ailabs-next');
+  const counterEl = document.getElementById('ailabs-counter');
+  if (!track || !prevBtn || !nextBtn) return;
+
+  const cards = Array.from(track.querySelectorAll('.ailab-card'));
+  const total = cards.length;
+  const pad2 = (n) => String(n).padStart(2, '0');
+
+  function getStepWidth() {
+    if (!cards.length) return 420;
+    const style = window.getComputedStyle(track);
+    const gap = parseFloat(style.columnGap || style.gap || '22') || 22;
+    return cards[0].getBoundingClientRect().width + gap;
+  }
+
+  function syncSliderUI() {
+    const step = Math.max(1, getStepWidth());
+    const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+    const idx = Math.min(total, Math.max(1, Math.round(track.scrollLeft / step) + 1));
+    if (counterEl) {
+      counterEl.textContent = `${pad2(idx)} / ${pad2(total)}`;
+    }
+    prevBtn.disabled = track.scrollLeft <= 6;
+    nextBtn.disabled = track.scrollLeft >= maxScroll - 6;
+  }
+
+  prevBtn.addEventListener('click', () => {
+    track.scrollBy({ left: -getStepWidth(), behavior: 'smooth' });
+  });
+  nextBtn.addEventListener('click', () => {
+    track.scrollBy({ left: getStepWidth(), behavior: 'smooth' });
+  });
+
+  // Keyboard navigation when slider is focused
+  track.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      track.scrollBy({ left: getStepWidth(), behavior: 'smooth' });
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      track.scrollBy({ left: -getStepWidth(), behavior: 'smooth' });
+    }
+  });
+
+  // Mouse drag-to-scroll (preserves normal link clicks)
+  let isDown = false;
+  let startX = 0;
+  let startScroll = 0;
+  let dragged = false;
+
+  track.addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    isDown = true;
+    dragged = false;
+    startX = e.clientX;
+    startScroll = track.scrollLeft;
+    track.classList.add('is-dragging');
+  });
+
+  window.addEventListener('pointermove', (e) => {
+    if (!isDown) return;
+    const dx = e.clientX - startX;
+    if (Math.abs(dx) > 6) dragged = true;
+    track.scrollLeft = startScroll - dx * 1.15;
+  }, { passive: true });
+
+  window.addEventListener('pointerup', () => {
+    if (!isDown) return;
+    isDown = false;
+    track.classList.remove('is-dragging');
+  });
+
+  track.addEventListener('click', (e) => {
+    if (dragged) {
+      e.preventDefault();
+      e.stopPropagation();
+      dragged = false;
+    }
+  }, true);
+
+  let rafId = null;
+  track.addEventListener('scroll', () => {
+    if (rafId) return;
+    rafId = requestAnimationFrame(() => {
+      rafId = null;
+      syncSliderUI();
+    });
+  }, { passive: true });
+
+  window.addEventListener('resize', syncSliderUI, { passive: true });
+  syncSliderUI();
+})();
+
+// AI Video Creations Stacked Deck Zoom Popup Modal
+(() => {
+  const stack = document.getElementById('videos-stack');
+  const modal = document.getElementById('videoModal');
+  if (!stack || !modal) return;
+
+  const cards = Array.from(stack.querySelectorAll('.video-card'));
+  const imgEl = document.getElementById('videoModalImg');
+  const durEl = document.getElementById('videoModalDuration');
+  const kindEl = document.getElementById('videoModalKind');
+  const titleEl = document.getElementById('videoModalTitle');
+  const descEl = document.getElementById('videoModalDesc');
+  const ytEl = document.getElementById('videoModalYt');
+  const igEl = document.getElementById('videoModalIg');
+  const counterEl = document.getElementById('videoModalCounter');
+  const closeBtn = document.getElementById('videoModalClose');
+  const prevBtn = document.getElementById('videoModalPrev');
+  const nextBtn = document.getElementById('videoModalNext');
+
+  let currentIndex = 0;
+  let lastTrigger = null;
+
+  function renderModal(idx) {
+    currentIndex = (idx + cards.length) % cards.length;
+    const card = cards[currentIndex];
+    if (!card) return;
+    imgEl.src = card.dataset.img || '';
+    imgEl.alt = card.dataset.title || '';
+    durEl.textContent = card.dataset.duration || '';
+    kindEl.textContent = card.dataset.kind || '';
+    titleEl.textContent = card.dataset.title || '';
+    descEl.textContent = card.dataset.desc || '';
+    ytEl.href = card.dataset.yt || 'https://www.youtube.com/@TheEngineer_io';
+    igEl.href = card.dataset.ig || 'https://www.instagram.com/the_engineer.io/';
+    counterEl.textContent = `${String(currentIndex + 1).padStart(2, '0')} / ${String(cards.length).padStart(2, '0')}`;
+  }
+
+  function openModal(idx, triggerEl) {
+    lastTrigger = triggerEl || cards[idx];
+    renderModal(idx);
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function closeModal() {
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if (lastTrigger && typeof lastTrigger.focus === 'function') {
+      lastTrigger.focus();
+      lastTrigger = null;
+    }
+  }
+
+  cards.forEach((card, idx) => {
+    card.addEventListener('click', () => openModal(idx, card));
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openModal(idx, card);
+      }
+    });
+  });
+
+  if (closeBtn) closeBtn.addEventListener('click', closeModal);
+  if (prevBtn) prevBtn.addEventListener('click', () => renderModal(currentIndex - 1));
+  if (nextBtn) nextBtn.addEventListener('click', () => renderModal(currentIndex + 1));
+
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (!modal.classList.contains('is-open')) return;
+    if (e.key === 'Escape') closeModal();
+    else if (e.key === 'ArrowLeft') renderModal(currentIndex - 1);
+    else if (e.key === 'ArrowRight') renderModal(currentIndex + 1);
+  });
+})();
+
 // Dark Neural Network Background Module (Section #about)
 (() => {
   const canvas = document.getElementById('neuralCanvas');
