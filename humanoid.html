@@ -99,6 +99,10 @@
           · FELINE</button>
         <button type="button" class="tool-btn unit-btn" data-unit="arins" role="tab" aria-selected="false">LH-H3 "ARINS"
           · ANGEL</button>
+        <button type="button" class="tool-btn mockup-open-btn" id="openMockupsBtn"
+          title="Lihat 8 Blueprint Desain Mockup Next-Gen (Coming Soon)">
+          📐 NEXT-GEN MOCKUPS <span class="coming-pill">COMING SOON</span>
+        </button>
       </div>
 
       <div class="tool-group">
@@ -434,11 +438,168 @@
     </main>
   </div>
 
+  <!-- NEXT-GEN DESIGN MOCKUPS MODAL (COMING SOON · 5 BLUEPRINTS) -->
+  <div class="mockup-modal" id="mockupModal" aria-hidden="true" role="dialog" aria-modal="true"
+    aria-labelledby="mockupModalTitle">
+    <div class="mockup-dialog">
+      <header class="mockup-hdr">
+        <div class="mockup-hdr-left">
+          <span class="mockup-badge">ROADMAP · COMING SOON</span>
+          <h2 id="mockupModalTitle">NEXT-GEN 3D PROTOTYPE DESIGN MOCKUPS</h2>
+        </div>
+        <div class="mockup-hdr-right">
+          <span class="mockup-counter" id="mockupCounter">01 / 08</span>
+          <button type="button" class="hud-btn" id="mockupCloseBtn" aria-label="Close mockups gallery">✕ CLOSE
+            [ESC]</button>
+        </div>
+      </header>
+
+      <div class="mockup-tabs" id="mockupTabs" role="tablist" aria-label="Pilih Blueprint Mockup">
+        <button type="button" class="mockup-tab active" data-mockup="0" role="tab" aria-selected="true">01 · Null (MALE
+          HUMANOID)</button>
+        <button type="button" class="mockup-tab" data-mockup="1" role="tab" aria-selected="false">02 · Zen (ROBOTIC
+          CAT)</button>
+        <button type="button" class="mockup-tab" data-mockup="2" role="tab" aria-selected="false">03 · AURA V2
+          (HUMANOID)</button>
+        <button type="button" class="mockup-tab" data-mockup="3" role="tab" aria-selected="false">04 · MARSS V2
+          (ANGELIC)</button>
+        <button type="button" class="mockup-tab" data-mockup="4" role="tab" aria-selected="false">05 · ARINS V2 (EAR
+          HUMANOID)</button>
+        <button type="button" class="mockup-tab" data-mockup="5" role="tab" aria-selected="false">06 · ANGRY (HOODED
+          ANGELIC)</button>
+        <button type="button" class="mockup-tab" data-mockup="6" role="tab" aria-selected="false">07 · LARS (ELVEN
+          HUMANOID)</button>
+        <button type="button" class="mockup-tab" data-mockup="7" role="tab" aria-selected="false">08 · YUNANE (DEVIL
+          HUMANOID)</button>
+      </div>
+
+      <div class="mockup-stage">
+        <img id="mockupImg" src="assets/images/mockups/aura-v2.webp" alt="AURA V2 Next-Gen Humanoid Design Blueprint">
+      </div>
+
+      <footer class="mockup-ftr">
+        <div class="mockup-meta">
+          <strong id="mockupUnitTitle">LH-H1 "AURA" V2 — REVISED HUMAN-LIKE HUMANOID</strong>
+          <p id="mockupUnitDesc">Desain turnaround high-poly berikutnya (Pearl-Ivory Ceramic, Champagne-Bronze &amp;
+            Gunmetal Endoskeleton) yang akan diimplementasikan sebagai mesh 3D interaktif penuh.</p>
+        </div>
+        <div class="mockup-nav">
+          <button type="button" class="tool-btn" id="mockupPrevBtn">◀ PREV</button>
+          <button type="button" class="tool-btn" id="mockupNextBtn">NEXT ▶</button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
   <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
   <script src="assets/js/marss-cat.js"></script>
   <script src="assets/js/arins-angel.js"></script>
   <script src="assets/js/humanoid.js"></script>
+  <script>
+    (() => {
+      const MOCKUPS = [
+        {
+          src: 'assets/images/mockups/null.webp',
+          title: 'LH-H1 "NULL" — MALE HUMANOID CONCEPT',
+          desc: 'Prototipe baru yang akan datang: humanoid berstruktur bahu & dada atletis maskulin, wajah manusia terpahat, dan aktuator beban berat.'
+        },
+        {
+          src: 'assets/images/mockups/zen.webp',
+          title: 'LH-H2 "ZEN" — BIOMECHATRONIC ROBOTIC CAT',
+          desc: 'Blueprint quadruped kucing generasi berikutnya dengan temporal ear-pods bronze, punggung spotted tan-bronze, tulang belakang bersegmen, dan ekor berujung bilah.'
+        },
+        {
+          src: 'assets/images/mockups/aura-v2.webp',
+          title: 'LH-H3 "AURA" V2 — FEMALE HUMANOID CONCEPT',
+          desc: 'Desain turnaround high-poly berikutnya (Pearl-Ivory Ceramic, Champagne-Bronze & Gunmetal Endoskeleton) dengan wajah manusia terpahat yang akan diimplementasikan ke prototipe 3D.'
+        },
+        {
+          src: 'assets/images/mockups/mars-v2.webp',
+          title: 'LH-H4 "MARSS" V2 — ANGELIC WINGED HUMANOID',
+          desc: 'Blueprint humanoid bersayap malaikat dengan wajah manusia seraphic, gradasi sayap bronze-ke-ivory, tulang punggung terbuka, dan cakar elang artikulasi.'
+        },
+        {
+          src: 'assets/images/mockups/arins-v2.webp',
+          title: 'LH-H5 "ARINS" V2 — CAT-EAR HUMANOID CONCEPT',
+          desc: 'Prototipe baru yang akan datang: humanoid bipedal berproporsi ramping dengan sepasang telinga akustik felidae 2-DOF dan armor ivory-bronze.'
+        },
+        {
+          src: 'assets/images/mockups/angry.webp',
+          title: 'LH-H6 "ANGRY" — HOODED ANGELIC HUMANOID',
+          desc: 'Prototipe humanoid malaikat berkerudung dengan cincin halo emas melayang, sayap bulu artikulasi, ukiran filigree pearl-ivory & bronze, serta endoskeleton tulang punggung terbuka.'
+        },
+        {
+          src: 'assets/images/mockups/lars.webp',
+          title: 'LH-H7 "LARS" — ELVEN FEMALE HUMANOID',
+          desc: 'Blueprint humanoid bergaya elf dengan telinga runcing akustik, tiara mahkota daun bronze, rambut kepang sintetis bertekstur, dan armor pearl-ivory berukir organik.'
+        },
+        {
+          src: 'assets/images/mockups/yunane.webp',
+          title: 'LH-H8 "YUNANE" — DEVIL WINGED HUMANOID',
+          desc: 'Konsep humanoid bersayap iblis dengan tanduk melengkung bronze-obsidian, sayap membran berartikulasi, ekor mekanis berujung panah, serta aksen mata amber menyala.'
+        },
+      ];
+
+      const modal = document.getElementById('mockupModal');
+      const openBtn = document.getElementById('openMockupsBtn');
+      const closeBtn = document.getElementById('mockupCloseBtn');
+      const prevBtn = document.getElementById('mockupPrevBtn');
+      const nextBtn = document.getElementById('mockupNextBtn');
+      const imgEl = document.getElementById('mockupImg');
+      const titleEl = document.getElementById('mockupUnitTitle');
+      const descEl = document.getElementById('mockupUnitDesc');
+      const counterEl = document.getElementById('mockupCounter');
+      const tabs = Array.from(document.querySelectorAll('.mockup-tab'));
+      if (!modal || !openBtn) return;
+
+      let idx = 0;
+
+      function render(i) {
+        idx = (i + MOCKUPS.length) % MOCKUPS.length;
+        const m = MOCKUPS[idx];
+        imgEl.src = m.src;
+        imgEl.alt = m.title;
+        titleEl.textContent = m.title;
+        descEl.textContent = m.desc;
+        counterEl.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(MOCKUPS.length).padStart(2, '0')}`;
+        tabs.forEach((t, ti) => {
+          const active = ti === idx;
+          t.classList.toggle('active', active);
+          t.setAttribute('aria-selected', String(active));
+        });
+      }
+
+      function open(startIdx = 0) {
+        render(startIdx);
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+        closeBtn.focus();
+      }
+
+      function close() {
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+        openBtn.focus();
+      }
+
+      openBtn.addEventListener('click', () => open(idx));
+      closeBtn.addEventListener('click', close);
+      prevBtn.addEventListener('click', () => render(idx - 1));
+      nextBtn.addEventListener('click', () => render(idx + 1));
+      tabs.forEach((t) => t.addEventListener('click', () => render(Number(t.dataset.mockup))));
+      modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
+      window.addEventListener('keydown', (e) => {
+        if (!modal.classList.contains('is-open')) return;
+        if (e.key === 'Escape') close();
+        else if (e.key === 'ArrowLeft') render(idx - 1);
+        else if (e.key === 'ArrowRight') render(idx + 1);
+      });
+
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('mockups') === '1') open(0);
+    })();
+  </script>
 </body>
 
 </html>
